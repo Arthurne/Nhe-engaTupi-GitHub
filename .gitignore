@@ -16,3 +16,9 @@ node_modules/
 venv/
 .venv/
 __pycache__/
+
+# Python / testes
+.pytest_cache/
+.coverage
+*.pyc
+.venv/

@@ -64,10 +64,11 @@ Nhe-engaTupi-GitHub/
 │   ├── requisitos/      # Backlog, histórias e rastreabilidade
 │   ├── sprints/         # Entregas, reviews e retrospectivas
 │   ├── apresentacao/    # Roteiro e material de apresentação
+│   ├── testes/          # Roteiros de aceitação e checklists de aceite (DoD)
 │   ├── modelos/         # Modelos de atas
 │   └── indices/         # Índices exportados do Notion
 ├── imagens/             # Capa e recursos visuais
-└── src/                 # Espaço reservado ao código-fonte
+└── src/                 # Código-fonte (versão parcial — Sprints 5 e 6)
 ```
 
 Consulte o [índice completo da documentação](docs/README.md) para localizar cada artefato.
@@ -96,7 +97,7 @@ A Sprint 4 documenta uma proposta de **arquitetura em três camadas, organizada 
 - [Diagrama de componentes — fonte PlantUML](diagramas/NheengaTupi_Componentes_Sprint4.puml)
 - [Documentação da Sprint 4](docs/sprints/Sprint%204.md)
 
-**Importante:** trata-se de uma arquitetura especificada documentalmente. A documentação disponível neste repositório não comprova que o aplicativo tenha sido implementado ou testado.
+**Estado da implementação:** as Sprints 5 e 6 implementaram parcialmente essa arquitetura, em `src/`, com testes automatizados: **US01 (lições)** e **US02 (quizzes)** na Sprint 5; **US09 (dicionário)** e **US06 (revisão)** na Sprint 6. As demais histórias continuam apenas especificadas. A validação com o cliente ainda está pendente e o conteúdo linguístico é de demonstração, em validação (ver [Sprint 5](docs/sprints/Sprint%205.md) e [Sprint 6](docs/sprints/Sprint%206.md)).
 
 ## 7. Equipe
 
@@ -110,7 +111,7 @@ A Sprint 4 documenta uma proposta de **arquitetura em três camadas, organizada 
 
 ## 8. Tecnologias e ferramentas
 
-As tecnologias de implementação ainda não estão definidas nos artefatos arquiteturais consultados. O repositório utiliza Markdown, CSV, PlantUML, imagens e Git para organizar e versionar a documentação.
+A versão parcial (Sprints 5 e 6) usa **somente Python 3.12**: interface em **Streamlit**, fonte de conteúdo em **JSON** e **pytest** para testes. A equipe decidiu usar só Python como linguagem. A documentação usa Markdown, CSV, PlantUML, imagens e Git.
 
 ## 9. Como consultar o projeto
 
@@ -118,10 +119,19 @@ As tecnologias de implementação ainda não estão definidas nos artefatos arqu
 2. Acesse [docs/README.md](docs/README.md) para navegar pelos documentos;
 3. Consulte os documentos de requisitos e sprints para acompanhar a evolução;
 4. Abra os arquivos PlantUML e PNG para visualizar a arquitetura proposta.
+5. Consulte o [Backlog v3 (prioridade e story points)](docs/requisitos/Backlog%20v3%20-%20Prioriza%C3%A7%C3%A3o%20e%20Story%20Points.md) e as sprints [5](docs/sprints/Sprint%205.md) e [6](docs/sprints/Sprint%206.md).
+
+### Executar a versão parcial
+
+```bash
+cd src
+python executar.py            # instala tudo na 1ª vez e abre http://localhost:8501
+python executar.py testes     # roda os 114 testes
+```
 
 ## 10. Natureza acadêmica e integridade documental
 
-Este repositório reúne artefatos de especificação e documentação acadêmica. Entrevista e persona estão identificadas como simuladas; protótipos e cenários documentados não devem ser apresentados como implementação ou testes executados. Decisões pendentes permanecem identificadas como pendentes, sem serem tratadas como aprovações.
+Este repositório reúne artefatos de especificação e documentação acadêmica e, a partir da Sprint 5, uma versão parcial do código (US01, US02, US09 e US06). Entrevista e persona estão identificadas como simuladas; protótipos e cenários das demais histórias não devem ser apresentados como implementação ou testes executados. Só o que consta em `src/` e na documentação das Sprints 5 e 6 tem implementação e testes registrados. Decisões pendentes permanecem identificadas como pendentes, sem serem tratadas como aprovações.
 
 ---
 
