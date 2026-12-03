@@ -10,6 +10,7 @@ Este diretório reúne os artefatos acadêmicos do projeto. A organização segu
 | **Pesquisa** | Entrevista simulada, personas e implicações para o backlog | [Abrir pesquisa](pesquisa/) |
 | **Requisitos** | Histórias de usuário, backlog, requisitos éticos e rastreabilidade | [Abrir requisitos](requisitos/) |
 | **Sprints** | Registros das sprints, entregas, reviews, retrospectivas e atas | [Abrir sprints](sprints/) |
+| **Testes e aceite** | Roteiros de aceitação e checklists de aceite (DoD) | [Abrir testes](testes/) |
 | **Apresentação** | Roteiro e material de apresentação acadêmica | [Abrir apresentação](apresentacao/) |
 | **Modelos** | Modelos de Sprint Review e Sprint Retrospective | [Abrir modelos](modelos/) |
 | **Índices** | Arquivos CSV exportados do Notion | [Abrir índices](indices/) |
@@ -30,6 +31,7 @@ Este diretório reúne os artefatos acadêmicos do projeto. A organização segu
 ### Requisitos
 - [Histórias de usuário](requisitos/Histórias%20de%20usuário.md)
 - [Backlog consolidado](requisitos/User%20stories%20(Backlog).md)
+- [Backlog v3 — prioridade e story points](requisitos/Backlog%20v3%20-%20Prioriza%C3%A7%C3%A3o%20e%20Story%20Points.md)
 - [User Stories Éticas (UE01–UE25)](requisitos/User%20Stories%20Éticas%20(UE01–UE25).md)
 - [Matriz de Rastreabilidade](requisitos/Matriz%20de%20Rastreabilidade.md)
 - [Especificações individuais US01–US11](requisitos/historias/README.md)
@@ -40,7 +42,12 @@ Este diretório reúne os artefatos acadêmicos do projeto. A organização segu
 - [Sprint 2](sprints/Sprint%202.md)
 - [Sprint 3](sprints/Sprint%203.md)
 - [Sprint 4](sprints/Sprint%204.md)
+- [Sprint 5 — implementação parcial (US01 e US02)](sprints/Sprint%205.md)
+- [Sprint 6 — dicionário e revisão (US09 e US06)](sprints/Sprint%206.md)
 - [Atas](sprints/atas/)
+
+### Testes e aceite
+- [Índice de testes e aceite](testes/README.md)
 
 ### Apresentação
 - [Apresentação final — roteiro](apresentacao/Apresentação%20do%20projeto%20-%20tarefa.md)
@@ -51,7 +58,7 @@ Este diretório reúne os artefatos acadêmicos do projeto. A organização segu
 - Os arquivos CSV da exportação são mantidos em `indices/` como índices auxiliares.
 - As atas, modelos e documentos de sprint são preservados.
 - A versão anterior do backlog permanece como histórico; a versão de referência atual é identificada nos documentos de requisitos.
-- Não se deve inferir implementação, execução de testes, pesquisa real ou aprovação formal sem evidência documental.
+- Não se deve inferir implementação, execução de testes, pesquisa real ou aprovação formal sem evidência documental. A implementação e os testes registrados cobrem apenas o que consta nas [Sprint 5](sprints/Sprint%205.md) e [Sprint 6](sprints/Sprint%206.md) e em `src/`.
 
 ## Preservação dos arquivos exportados
 

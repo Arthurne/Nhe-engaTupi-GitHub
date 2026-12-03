@@ -1,0 +1,702 @@
+{
+  "_aviso": "Conteúdo-semente de demonstração da Sprint 5. Pendente de validação linguística por fonte adequada (UE06, UE21, UE25). Variantes ortográficas existem entre fontes.",
+  "licoes": [
+    {
+      "id": "lugares-e-natureza",
+      "titulo": "Lugares e natureza",
+      "descricao": "Cinco palavras para começar: casa, aldeia, água, árvore e peixe.",
+      "publicada": true,
+      "validacao": "pendente",
+      "fonte": "Sugestão de consulta: NAVARRO, E. de A. Dicionário de Tupi Antigo. São Paulo: Global, 2013 (entradas a conferir pela equipe).",
+      "etapas": [
+        {
+          "titulo": "Boas-vindas",
+          "conteudo": "O tupi antigo foi uma língua indígena falada no litoral do Brasil na época da chegada dos europeus.\nVárias palavras de origem tupi continuam vivas no português brasileiro, como oca e taba.\nNesta lição você vai conhecer cinco palavras. A grafia pode variar de uma fonte para outra."
+        },
+        {
+          "titulo": "Lugares",
+          "conteudo": "oca — casa\ntaba — aldeia\nA oca é a moradia; a taba é o lugar onde várias casas se reúnem."
+        },
+        {
+          "titulo": "Natureza",
+          "conteudo": "y — água\nybyrá — árvore, madeira\npirá — peixe"
+        },
+        {
+          "titulo": "Revisão da lição",
+          "conteudo": "oca = casa\ntaba = aldeia\ny = água\nybyrá = árvore, madeira\npirá = peixe\nQuando quiser, faça o quiz para praticar."
+        }
+      ]
+    },
+    {
+      "id": "pessoas",
+      "titulo": "Pessoas",
+      "descricao": "Três palavras para falar de pessoas: homem, mulher e menino.",
+      "publicada": true,
+      "validacao": "pendente",
+      "fonte": "Sugestão de consulta: NAVARRO, E. de A. Dicionário de Tupi Antigo. São Paulo: Global, 2013 (entradas a conferir pela equipe).",
+      "etapas": [
+        {
+          "titulo": "Boas-vindas",
+          "conteudo": "Nesta lição você vai conhecer três palavras usadas para se referir a pessoas.\nOs significados podem ter nuances que dependem do contexto e da fonte consultada."
+        },
+        {
+          "titulo": "Palavras",
+          "conteudo": "abá — homem, pessoa\nkunhã — mulher\nkunumi — menino, rapaz"
+        },
+        {
+          "titulo": "Revisão da lição",
+          "conteudo": "abá = homem, pessoa\nkunhã = mulher\nkunumi = menino, rapaz\nQuando quiser, faça o quiz para praticar."
+        }
+      ]
+    },
+    {
+      "id": "animais",
+      "titulo": "Animais",
+      "descricao": "Vinte e quatro nomes de animais: aves, répteis, mamíferos, insetos e bichos do mar.",
+      "publicada": true,
+      "validacao": "pendente",
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "etapas": [
+        {
+          "titulo": "Boas-vindas",
+          "conteudo": "Nesta lição você vai conhecer 24 nomes de animais em Tupi.\nA grafia pode variar entre as fontes. Vários desses nomes designam animais que chegaram ao Brasil com os europeus, então é importante conferir a fonte de cada palavra."
+        },
+        {
+          "titulo": "Aves, répteis e anfíbios",
+          "conteudo": "guyrá — pássaro\nguyrásapukaia — galinha\ntaguató — gavião\nurubu — urubu\niakaré — jacaré\niurukuá — tartaruga\nmboîa — cobra\nteiú — lagarto\nkururu — sapo"
+        },
+        {
+          "titulo": "Mamíferos",
+          "conteudo": "iaguara — cachorro\niaguareté — onça\nka’i — macaco\nguabiru — rato\nmarakaiamimbaba — gato\nsyguasumẽ — cabra\ntaiasuguaia — porco\ntapi’ira — vaca\ntapiguasu — burro\ntapiti — coelho\ntatu — tatu"
+        },
+        {
+          "titulo": "Insetos e animais do mar",
+          "conteudo": "arabé — barata\ntukura — gafanhoto\niperu — tubarão\npirapu’ama — baleia"
+        },
+        {
+          "titulo": "Revisão da lição",
+          "conteudo": "Você viu 24 nomes de animais, em quatro grupos.\nQuando quiser, faça o quiz para praticar."
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-lugares-e-natureza",
+      "licao_id": "lugares-e-natureza",
+      "titulo": "Quiz — Lugares e natureza",
+      "perguntas": [
+        {
+          "id": "p1",
+          "enunciado": "O que significa “oca”?",
+          "alternativas": [
+            {
+              "id": "a",
+              "texto": "Casa"
+            },
+            {
+              "id": "b",
+              "texto": "Aldeia"
+            },
+            {
+              "id": "c",
+              "texto": "Água"
+            },
+            {
+              "id": "d",
+              "texto": "Árvore"
+            }
+          ],
+          "alternativa_correta_id": "a",
+          "explicacao": "“oca” significa casa. Já “taba” é a aldeia, o lugar onde várias casas se reúnem."
+        },
+        {
+          "id": "p2",
+          "enunciado": "Qual palavra em Tupi significa “água”?",
+          "alternativas": [
+            {
+              "id": "a",
+              "texto": "pirá"
+            },
+            {
+              "id": "b",
+              "texto": "y"
+            },
+            {
+              "id": "c",
+              "texto": "taba"
+            },
+            {
+              "id": "d",
+              "texto": "ybyrá"
+            }
+          ],
+          "alternativa_correta_id": "b",
+          "explicacao": "“y” é a palavra para água. “pirá” é peixe, “taba” é aldeia e “ybyrá” é árvore."
+        },
+        {
+          "id": "p3",
+          "enunciado": "Qual é o significado de “pirá”?",
+          "alternativas": [
+            {
+              "id": "a",
+              "texto": "Árvore"
+            },
+            {
+              "id": "b",
+              "texto": "Casa"
+            },
+            {
+              "id": "c",
+              "texto": "Peixe"
+            },
+            {
+              "id": "d",
+              "texto": "Aldeia"
+            }
+          ],
+          "alternativa_correta_id": "c",
+          "explicacao": "“pirá” significa peixe. A palavra para árvore, nesta lição, é “ybyrá”."
+        }
+      ]
+    },
+    {
+      "id": "quiz-pessoas",
+      "licao_id": "pessoas",
+      "titulo": "Quiz — Pessoas",
+      "perguntas": [
+        {
+          "id": "p1",
+          "enunciado": "O que significa “kunhã”?",
+          "alternativas": [
+            {
+              "id": "a",
+              "texto": "Homem"
+            },
+            {
+              "id": "b",
+              "texto": "Mulher"
+            },
+            {
+              "id": "c",
+              "texto": "Menino"
+            },
+            {
+              "id": "d",
+              "texto": "Aldeia"
+            }
+          ],
+          "alternativa_correta_id": "b",
+          "explicacao": "“kunhã” significa mulher. “abá” é homem ou pessoa, e “kunumi” é menino ou rapaz."
+        },
+        {
+          "id": "p2",
+          "enunciado": "Qual palavra significa “menino, rapaz”?",
+          "alternativas": [
+            {
+              "id": "a",
+              "texto": "abá"
+            },
+            {
+              "id": "b",
+              "texto": "kunhã"
+            },
+            {
+              "id": "c",
+              "texto": "kunumi"
+            },
+            {
+              "id": "d",
+              "texto": "oca"
+            }
+          ],
+          "alternativa_correta_id": "c",
+          "explicacao": "“kunumi” significa menino, rapaz. “kunhã” é mulher e “abá” é homem ou pessoa."
+        },
+        {
+          "id": "p3",
+          "enunciado": "“abá” pode ser traduzida como:",
+          "alternativas": [
+            {
+              "id": "a",
+              "texto": "Casa"
+            },
+            {
+              "id": "b",
+              "texto": "Água"
+            },
+            {
+              "id": "c",
+              "texto": "Peixe"
+            },
+            {
+              "id": "d",
+              "texto": "Homem, pessoa"
+            }
+          ],
+          "alternativa_correta_id": "d",
+          "explicacao": "“abá” significa homem ou pessoa. As outras opções são palavras de outras lições."
+        }
+      ]
+    },
+    {
+      "id": "quiz-animais",
+      "licao_id": "animais",
+      "titulo": "Quiz — Animais",
+      "perguntas": [
+        {
+          "id": "p1",
+          "enunciado": "O que significa “iaguareté”?",
+          "alternativas": [
+            {
+              "id": "a",
+              "texto": "Onça"
+            },
+            {
+              "id": "b",
+              "texto": "Cachorro"
+            },
+            {
+              "id": "c",
+              "texto": "Gato"
+            },
+            {
+              "id": "d",
+              "texto": "Jacaré"
+            }
+          ],
+          "alternativa_correta_id": "a",
+          "explicacao": "“iaguareté” significa onça. Já “iaguara” é cachorro."
+        },
+        {
+          "id": "p2",
+          "enunciado": "Qual palavra em Tupi significa “macaco”?",
+          "alternativas": [
+            {
+              "id": "a",
+              "texto": "ka’i"
+            },
+            {
+              "id": "b",
+              "texto": "kururu"
+            },
+            {
+              "id": "c",
+              "texto": "tatu"
+            },
+            {
+              "id": "d",
+              "texto": "urubu"
+            }
+          ],
+          "alternativa_correta_id": "a",
+          "explicacao": "“ka’i” significa macaco. “kururu” é sapo, “tatu” é tatu e “urubu” é urubu."
+        },
+        {
+          "id": "p3",
+          "enunciado": "O que significa “mboîa”?",
+          "alternativas": [
+            {
+              "id": "a",
+              "texto": "Cobra"
+            },
+            {
+              "id": "b",
+              "texto": "Lagarto"
+            },
+            {
+              "id": "c",
+              "texto": "Tartaruga"
+            },
+            {
+              "id": "d",
+              "texto": "Jacaré"
+            }
+          ],
+          "alternativa_correta_id": "a",
+          "explicacao": "“mboîa” significa cobra. “teiú” é lagarto, “iurukuá” é tartaruga e “iakaré” é jacaré."
+        },
+        {
+          "id": "p4",
+          "enunciado": "Qual palavra significa “pássaro”?",
+          "alternativas": [
+            {
+              "id": "a",
+              "texto": "guyrá"
+            },
+            {
+              "id": "b",
+              "texto": "guyrásapukaia"
+            },
+            {
+              "id": "c",
+              "texto": "taguató"
+            },
+            {
+              "id": "d",
+              "texto": "guabiru"
+            }
+          ],
+          "alternativa_correta_id": "a",
+          "explicacao": "“guyrá” significa pássaro. “guyrásapukaia” é galinha, “taguató” é gavião e “guabiru” é rato."
+        },
+        {
+          "id": "p5",
+          "enunciado": "“tapi’ira” pode ser traduzida como:",
+          "alternativas": [
+            {
+              "id": "a",
+              "texto": "Vaca"
+            },
+            {
+              "id": "b",
+              "texto": "Burro"
+            },
+            {
+              "id": "c",
+              "texto": "Porco"
+            },
+            {
+              "id": "d",
+              "texto": "Cabra"
+            }
+          ],
+          "alternativa_correta_id": "a",
+          "explicacao": "“tapi’ira” significa vaca. “tapiguasu” é burro, “taiasuguaia” é porco e “syguasumẽ” é cabra."
+        }
+      ]
+    }
+  ],
+  "dicionario": [
+    {
+      "id": "oca",
+      "termo": "oca",
+      "significado": "casa",
+      "contexto": "Moradia. Também é palavra usada no português brasileiro. Vocabulário da lição “Lugares e natureza”.",
+      "variantes": [],
+      "fonte": "Sugestão de consulta: NAVARRO, E. de A. Dicionário de Tupi Antigo. São Paulo: Global, 2013 (entrada a conferir pela equipe).",
+      "validacao": "pendente",
+      "licao_id": "lugares-e-natureza"
+    },
+    {
+      "id": "taba",
+      "termo": "taba",
+      "significado": "aldeia",
+      "contexto": "Lugar onde várias casas se reúnem. Também é palavra usada no português brasileiro. Vocabulário da lição “Lugares e natureza”.",
+      "variantes": [],
+      "fonte": "Sugestão de consulta: NAVARRO, E. de A. Dicionário de Tupi Antigo. São Paulo: Global, 2013 (entrada a conferir pela equipe).",
+      "validacao": "pendente",
+      "licao_id": "lugares-e-natureza"
+    },
+    {
+      "id": "y",
+      "termo": "y",
+      "significado": "água",
+      "contexto": "Vocabulário da lição “Lugares e natureza”. A grafia pode variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Sugestão de consulta: NAVARRO, E. de A. Dicionário de Tupi Antigo. São Paulo: Global, 2013 (entrada a conferir pela equipe).",
+      "validacao": "pendente",
+      "licao_id": "lugares-e-natureza"
+    },
+    {
+      "id": "ybyra",
+      "termo": "ybyrá",
+      "significado": "árvore, madeira",
+      "contexto": "Vocabulário da lição “Lugares e natureza”. A grafia pode variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Sugestão de consulta: NAVARRO, E. de A. Dicionário de Tupi Antigo. São Paulo: Global, 2013 (entrada a conferir pela equipe).",
+      "validacao": "pendente",
+      "licao_id": "lugares-e-natureza"
+    },
+    {
+      "id": "pira",
+      "termo": "pirá",
+      "significado": "peixe",
+      "contexto": "Vocabulário da lição “Lugares e natureza”. A grafia pode variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Sugestão de consulta: NAVARRO, E. de A. Dicionário de Tupi Antigo. São Paulo: Global, 2013 (entrada a conferir pela equipe).",
+      "validacao": "pendente",
+      "licao_id": "lugares-e-natureza"
+    },
+    {
+      "id": "aba",
+      "termo": "abá",
+      "significado": "homem, pessoa",
+      "contexto": "Vocabulário da lição “Pessoas”. O significado pode ter nuances que dependem do contexto e da fonte.",
+      "variantes": [],
+      "fonte": "Sugestão de consulta: NAVARRO, E. de A. Dicionário de Tupi Antigo. São Paulo: Global, 2013 (entrada a conferir pela equipe).",
+      "validacao": "pendente",
+      "licao_id": "pessoas"
+    },
+    {
+      "id": "kunha",
+      "termo": "kunhã",
+      "significado": "mulher",
+      "contexto": "Vocabulário da lição “Pessoas”. O significado pode ter nuances que dependem do contexto e da fonte.",
+      "variantes": [
+        {
+          "forma": "cunhã",
+          "nota": "grafia usada no português"
+        }
+      ],
+      "fonte": "Sugestão de consulta: NAVARRO, E. de A. Dicionário de Tupi Antigo. São Paulo: Global, 2013 (entrada a conferir pela equipe).",
+      "validacao": "pendente",
+      "licao_id": "pessoas"
+    },
+    {
+      "id": "kunumi",
+      "termo": "kunumi",
+      "significado": "menino, rapaz",
+      "contexto": "Vocabulário da lição “Pessoas”. O significado pode ter nuances que dependem do contexto e da fonte.",
+      "variantes": [
+        {
+          "forma": "curumim",
+          "nota": "forma usada no português"
+        }
+      ],
+      "fonte": "Sugestão de consulta: NAVARRO, E. de A. Dicionário de Tupi Antigo. São Paulo: Global, 2013 (entrada a conferir pela equipe).",
+      "validacao": "pendente",
+      "licao_id": "pessoas"
+    },
+    {
+      "id": "arabe",
+      "termo": "arabé",
+      "significado": "barata",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "guabiru",
+      "termo": "guabiru",
+      "significado": "rato",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "guyra",
+      "termo": "guyrá",
+      "significado": "pássaro",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "guyrasapukaia",
+      "termo": "guyrásapukaia",
+      "significado": "galinha",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "iaguara",
+      "termo": "iaguara",
+      "significado": "cachorro",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "iaguarete",
+      "termo": "iaguareté",
+      "significado": "onça",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "iakare",
+      "termo": "iakaré",
+      "significado": "jacaré",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "iperu",
+      "termo": "iperu",
+      "significado": "tubarão",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "iurukua",
+      "termo": "iurukuá",
+      "significado": "tartaruga",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "kai",
+      "termo": "ka’i",
+      "significado": "macaco",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "kururu",
+      "termo": "kururu",
+      "significado": "sapo",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "marakaiamimbaba",
+      "termo": "marakaiamimbaba",
+      "significado": "gato",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "mboia",
+      "termo": "mboîa",
+      "significado": "cobra",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "pirapuama",
+      "termo": "pirapu’ama",
+      "significado": "baleia",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "syguasume",
+      "termo": "syguasumẽ",
+      "significado": "cabra",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "taguato",
+      "termo": "taguató",
+      "significado": "gavião",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "taiasuguaia",
+      "termo": "taiasuguaia",
+      "significado": "porco",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "tapiira",
+      "termo": "tapi’ira",
+      "significado": "vaca",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "tapiguasu",
+      "termo": "tapiguasu",
+      "significado": "burro",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "tapiti",
+      "termo": "tapiti",
+      "significado": "coelho",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "tatu",
+      "termo": "tatu",
+      "significado": "tatu",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "teiu",
+      "termo": "teiú",
+      "significado": "lagarto",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "tukura",
+      "termo": "tukura",
+      "significado": "gafanhoto",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    },
+    {
+      "id": "urubu",
+      "termo": "urubu",
+      "significado": "urubu",
+      "contexto": "Vocabulário da lição “Animais”. A grafia e o significado podem variar conforme a fonte consultada.",
+      "variantes": [],
+      "fonte": "Lista de vocabulário Tupi–Português fornecida pela equipe do projeto (fonte original a registrar e conferir).",
+      "validacao": "pendente",
+      "licao_id": "animais"
+    }
+  ]
+}
