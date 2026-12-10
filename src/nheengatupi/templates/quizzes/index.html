@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Quizzes — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-quizzes">
+    <h1 id="titulo-quizzes">Quizzes de Prática (US02)</h1>
+    <p class="muted">
+      Pratique os conteúdos estudados com feedback respeitoso e explicações educativas (UE04, UE20).
+    </p>
+
+    <div class="alert alert-info" role="note">
+      <strong>Quizzes de Tupi Antigo (Potiguara da Paraíba):</strong>
+      pratique as 20 questões de múltipla escolha com explicação em
+      <a href="/quizzes-tupi">20 Quizzes de Tupi Antigo</a>.
+    </div>
+
+    {% if not lessons %}
+      <div class="empty-state" role="status">
+        <h2>Nenhum quiz publicado no momento</h2>
+        <p>Os quizzes ficam disponíveis assim que suas questões recebem validação editorial.</p>
+        <p><a class="btn btn-secondary" href="/lessons">Explorar lições</a></p>
+      </div>
+    {% else %}
+      <div class="card-grid">
+        {% for lesson in lessons %}
+          <article class="card">
+            <div>
+              <div class="report-meta">
+                <span class="badge">Etapa {{ lesson.level_order }} · {{ lesson.category }}</span>
+                {% if lesson.is_premium %}
+                  <span class="badge">Premium</span>
+                {% endif %}
+              </div>
+              <h2>{{ lesson.title }}</h2>
+              <p>{{ lesson.summary }}</p>
+            </div>
+            {% if lesson.is_premium and not has_premium %}
+              <a class="btn btn-secondary" href="/premium">Acessar com Premium</a>
+            {% else %}
+              <a class="btn btn-primary" href="/lessons/{{ lesson.slug }}/quiz">Iniciar quiz</a>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

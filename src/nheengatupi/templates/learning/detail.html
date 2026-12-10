@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}{{ detail.lesson.title }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <nav class="breadcrumb" aria-label="Caminho de navegação">
+    <a href="/lessons">Lições</a> <span aria-hidden="true">/</span> <span>{{ detail.lesson.title }}</span>
+  </nav>
+
+  <section class="panel" aria-labelledby="titulo-licao">
+    <div class="report-meta">
+      <span class="badge">{{ detail.lesson.category }}</span>
+      {% if detail.lesson.module %}
+        <span class="badge">{{ detail.lesson.module.title }}</span>
+      {% endif %}
+      {% if detail.lesson.linguistic_variant %}
+        <span class="badge">Variante: {{ detail.lesson.linguistic_variant }}</span>
+      {% endif %}
+      {% if detail.lesson_progress and detail.lesson_progress.status.value == "completed" %}
+        <span class="badge badge-active">Lição concluída</span>
+      {% endif %}
+      {% if detail.lesson.is_demo_data %}
+        <span class="badge badge-demo">Dado demonstrativo (não autêntico)</span>
+      {% endif %}
+    </div>
+
+    <h1 id="titulo-licao">{{ detail.lesson.title }}</h1>
+    <p class="muted">{{ detail.lesson.summary }}</p>
+
+    {% if just_completed %}
+      <div class="alert alert-success" role="status">
+        Lição marcada como concluída no seu histórico privado.
+      </div>
+    {% endif %}
+
+    {% if detail.resumed_from_step %}
+      <div class="alert alert-info" role="status">
+        Retomando automaticamente da etapa <strong>{{ detail.resumed_from_step }}</strong> onde você parou.
+      </div>
+    {% endif %}
+
+    {% if detail.total_steps == 0 %}
+      <div class="empty-state" role="status">
+        <p>Esta lição ainda não possui etapas publicadas disponíveis para leitura.</p>
+      </div>
+    {% else %}
+      <p class="step-counter">
+        Etapa <strong>{{ detail.current_index }}</strong> de <strong>{{ detail.total_steps }}</strong>
+      </p>
+
+      <article class="lesson-step-box">
+        <h2>{{ detail.active_step.title }}</h2>
+
+        {% if detail.active_step.tupi_term %}
+          <div class="term-highlight">
+            <p class="tupi-word">{{ detail.active_step.tupi_term }}</p>
+            {% if detail.active_step.portuguese_meaning %}
+              <p class="term-meaning">{{ detail.active_step.portuguese_meaning }}</p>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if detail.step_audio_info %}
+          {% set audio_info = detail.step_audio_info %}
+          {% include "audio/_player.html" %}
+        {% endif %}
+
+        <p>{{ detail.active_step.content_body }}</p>
+
+        <aside class="provenance-box" aria-label="Fonte e contexto do conteúdo">
+          <p><strong>Contexto de uso:</strong> {{ detail.active_step.usage_context }}</p>
+          <p><strong>Fonte:</strong> {{ detail.active_step.source_reference }}</p>
+          {% if detail.active_step.uncertainty_note %}
+            <p><strong>Observação / Limitação:</strong> {{ detail.active_step.uncertainty_note }}</p>
+          {% endif %}
+          <p>
+            <a href="/curation/report?target_type=lesson&target_reference={{ detail.lesson.slug }}">
+              Sinalizar erro ou sugerir fonte para esta lição (UE13)
+            </a>
+          </p>
+        </aside>
+      </article>
+
+      <div id="lesson-completion-area" class="section">
+        {% if current_user %}
+          {% if not detail.lesson_progress or detail.lesson_progress.status.value != "completed" %}
+            <form
+              method="post"
+              action="/lessons/{{ detail.lesson.slug }}/complete"
+              hx-post="/lessons/{{ detail.lesson.slug }}/complete"
+              hx-target="#lesson-completion-area"
+              hx-swap="innerHTML"
+            >
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit" class="btn btn-secondary">Marcar lição como concluída</button>
+            </form>
+          {% endif %}
+        {% else %}
+          <p class="muted"><small>No modo visitante você estuda livremente; para salvar retomada e conclusão, acesse com uma conta opcional.</small></p>
+        {% endif %}
+      </div>
+
+      <div class="step-navigation">
+        <div>
+          {% if detail.prev_step_num %}
+            <a class="btn btn-secondary" href="/lessons/{{ detail.lesson.slug }}?step={{ detail.prev_step_num }}">
+              Etapa anterior
+            </a>
+          {% endif %}
+        </div>
+        <div>
+          {% if detail.next_step_num %}
+            <a class="btn btn-primary" href="/lessons/{{ detail.lesson.slug }}?step={{ detail.next_step_num }}">
+              Próxima etapa
+            </a>
+          {% else %}
+            <a class="btn btn-primary" href="/lessons/{{ detail.lesson.slug }}/quiz">
+              Praticar com Quiz
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if detail.vocabulary_items %}
+      <hr class="divider">
+      <section aria-labelledby="titulo-vocabulario">
+        <h2 id="titulo-vocabulario">Vocabulário desta lição</h2>
+        <div class="card-grid">
+          {% for item in detail.vocabulary_items %}
+            <article class="card">
+              <h3>{{ item.word.word_tupi }}</h3>
+              <p><strong>{{ item.word.translation_pt }}</strong></p>
+              {% if item.word.grammatical_note %}
+                <p class="muted"><small>{{ item.word.grammatical_note }}</small></p>
+              {% endif %}
+              {% set audio_info = item.audio_info %}
+              {% include "audio/_player.html" %}
+              <p class="muted"><small><strong>Fonte:</strong> {{ item.word.source_reference }}</small></p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% if view.vocab_error %}
+  <div class="alert alert-error" role="alert">{{ view.vocab_error }}</div>
+{% endif %}
+
+<nav class="filter-bar" aria-label="Filtrar vocabulário por categoria">
+  <a
+    class="btn btn-sm {% if not view.selected_category %}btn-primary{% else %}btn-secondary{% endif %}"
+    href="/dicionario?{% if view.query %}q={{ view.query | urlencode }}&{% endif %}{% if view.place_query %}lugar_q={{ view.place_query | urlencode }}{% endif %}"
+    hx-get="/dicionario?{% if view.query %}q={{ view.query | urlencode }}&{% endif %}{% if view.place_query %}lugar_q={{ view.place_query | urlencode }}{% endif %}"
+    hx-target="#tupi-vocab-results"
+    hx-swap="innerHTML"
+    hx-push-url="true"
+  >
+    Todas ({{ view.total_vocab_catalog }})
+  </a>
+  {% for cat in view.categories %}
+    <a
+      class="btn btn-sm {% if view.selected_category == cat %}btn-primary{% else %}btn-secondary{% endif %}"
+      href="/dicionario?{% if view.query %}q={{ view.query | urlencode }}&{% endif %}categoria={{ cat | urlencode }}{% if view.place_query %}&lugar_q={{ view.place_query | urlencode }}{% endif %}"
+      hx-get="/dicionario?{% if view.query %}q={{ view.query | urlencode }}&{% endif %}categoria={{ cat | urlencode }}{% if view.place_query %}&lugar_q={{ view.place_query | urlencode }}{% endif %}"
+      hx-target="#tupi-vocab-results"
+      hx-swap="innerHTML"
+      hx-push-url="true"
+    >
+      {{ cat }}
+    </a>
+  {% endfor %}
+</nav>
+
+{% if not view.vocab_items %}
+  <div class="empty-state" role="status">
+    <h3>Nenhum verbete encontrado</h3>
+    <p>
+      Não encontramos palavras para
+      {% if view.query %}<strong>“{{ view.query }}”</strong>{% endif %}
+      {% if view.query and view.selected_category %} na categoria {% endif %}
+      {% if view.selected_category %}<strong>{{ view.selected_category }}</strong>{% endif %}.
+      Tente outro termo em Tupi, significado em português ou selecione outra categoria.
+    </p>
+    <p>
+      <a
+        class="btn btn-secondary"
+        href="/dicionario{% if view.place_query %}?lugar_q={{ view.place_query | urlencode }}{% endif %}"
+      >
+        Mostrar todos os {{ view.total_vocab_catalog }} verbetes
+      </a>
+    </p>
+  </div>
+{% else %}
+  <p class="muted">
+    <small>
+      Exibindo {{ view.total_vocab }} de {{ view.total_vocab_catalog }} verbetes em ordem alfabética.
+    </small>
+  </p>
+
+  {% if view.vocab_groups | length > 1 %}
+    <nav class="dict-alpha-nav" aria-label="Índice alfabético">
+      {% for group in view.vocab_groups %}
+        <a class="badge" href="#letra-{{ group.letter }}">{{ group.letter }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  {% for group in view.vocab_groups %}
+    <div class="dict-letter-group">
+      <h3 id="letra-{{ group.letter }}" class="dict-letter-heading">{{ group.letter }}</h3>
+      <div class="card-grid">
+        {% for entry in group.entries %}
+          <article class="card">
+            <div>
+              <div class="report-meta">
+                <span class="badge">{{ entry.category }}</span>
+              </div>
+              <h4 class="tupi-word">{{ entry.term_tupi }}</h4>
+              <p><strong>{{ entry.meaning_pt }}</strong></p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+{% endif %}

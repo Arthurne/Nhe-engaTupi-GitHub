@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Meu Perfil — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-perfil">
+    <h1 id="titulo-perfil">Meu Perfil e Segurança da Conta</h1>
+    <p class="muted">
+      Gerencie seus dados mínimos, altere sua senha e controle suas sessões ativas.
+    </p>
+
+    {% if password_updated %}
+      <div class="alert alert-success" role="status">
+        Sua senha foi atualizada com segurança e as sessões anteriores foram encerradas.
+      </div>
+    {% endif %}
+
+    {% if session_revoked %}
+      <div class="alert alert-success" role="status">
+        Sessão selecionada encerrada com sucesso.
+      </div>
+    {% endif %}
+
+    {% if error %}
+      <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <div class="card-grid">
+      <article class="card">
+        <h2>Dados da Conta</h2>
+        <p><strong>E-mail:</strong> {{ current_user.email }}</p>
+        <p><strong>Nome de exibição:</strong> {{ current_user.display_name or "Não informado (opcional)" }}</p>
+        <p><strong>Perfil de acesso:</strong> {{ current_user.role.value }}</p>
+        <p><a class="btn btn-secondary btn-sm" href="/account/privacy">Configurações de privacidade e exclusão</a></p>
+      </article>
+
+      <article class="card">
+        <h2>Alterar Senha</h2>
+        <form method="post" action="/account/password" class="stack-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+          <div class="form-field">
+            <label for="current_password">Senha atual</label>
+            <input id="current_password" name="current_password" type="password" required autocomplete="current-password">
+          </div>
+
+          <div class="form-field">
+            <label for="new_password">Nova senha (mínimo 8 caracteres)</label>
+            <input id="new_password" name="new_password" type="password" required minlength="8" autocomplete="new-password">
+          </div>
+
+          <div class="form-field">
+            <label for="confirm_new_password">Confirmar nova senha</label>
+            <input id="confirm_new_password" name="confirm_new_password" type="password" required minlength="8" autocomplete="new-password">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-sm">Atualizar senha</button>
+        </form>
+      </article>
+    </div>
+
+    <hr class="divider">
+
+    <section aria-labelledby="titulo-sessoes">
+      <h2 id="titulo-sessoes">Sessões Ativas ({{ sessions | length }})</h2>
+      <p class="muted">Cada sessão é protegida por cookie HttpOnly e pode ser encerrada individualmente.</p>
+
+      {% if not sessions %}
+        <div class="empty-state"><p>Nenhuma sessão ativa encontrada.</p></div>
+      {% else %}
+        <div class="report-list">
+          {% for sess in sessions %}
+            <article class="card" id="session-{{ sess.id }}">
+              <div class="report-meta">
+                {% if current_token_hash and sess.token_hash == current_token_hash %}
+                  <span class="badge badge-active">Sessão atual</span>
+                {% else %}
+                  <span class="badge">Outra sessão</span>
+                {% endif %}
+              </div>
+              <p><small>Iniciada em: {{ sess.created_at.strftime("%d/%m/%Y %H:%M UTC") }}</small></p>
+              <form
+                method="post"
+                action="/account/sessions/{{ sess.id }}/revoke"
+                hx-post="/account/sessions/{{ sess.id }}/revoke"
+                hx-target="#session-{{ sess.id }}"
+                hx-swap="outerHTML"
+              >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="btn btn-secondary btn-sm">Encerrar esta sessão</button>
+              </form>
+            </article>
+          {% endfor %}
+        </div>
+
+        <form method="post" action="/account/sessions/revoke-all" class="section">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="btn btn-danger btn-sm">Encerrar todas as sessões</button>
+        </form>
+      {% endif %}
+    </section>
+  </section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastrar Rascunho de Lição — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel panel-narrow" aria-labelledby="titulo-nova-licao">
+    <h1 id="titulo-nova-licao">Cadastrar Lição (Rascunho)</h1>
+    <p class="muted">
+      Novas lições são criadas obrigatoriamente em estado <strong>Rascunho</strong> e permanecem ocultas até validação editorial.
+    </p>
+
+    {% if error %}
+      <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/lessons/manage/new" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-field">
+        <label for="slug">Slug (identificador URL)</label>
+        <input id="slug" name="slug" type="text" required minlength="3" maxlength="120" pattern="[a-z0-9-]+">
+      </div>
+
+      <div class="form-field">
+        <label for="title">Título da lição</label>
+        <input id="title" name="title" type="text" required minlength="3" maxlength="200">
+      </div>
+
+      <div class="form-field">
+        <label for="category">Categoria</label>
+        <input id="category" name="category" type="text" value="Introdução" required minlength="2" maxlength="80">
+      </div>
+
+      <div class="form-field">
+        <label for="level_order">Ordem didática</label>
+        <input id="level_order" name="level_order" type="number" value="1" min="1" max="500" required>
+      </div>
+
+      <div class="form-field">
+        <label for="summary">Resumo</label>
+        <textarea id="summary" name="summary" rows="3" required minlength="10"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="source_reference">Fonte linguística / bibliográfica</label>
+        <input id="source_reference" name="source_reference" type="text" required minlength="3" maxlength="500">
+      </div>
+
+      <div class="form-field">
+        <label for="usage_context">Contexto de uso</label>
+        <input id="usage_context" name="usage_context" type="text" required minlength="3" maxlength="1000">
+      </div>
+
+      <div class="form-field">
+        <label for="linguistic_variant">Variante linguística (opcional)</label>
+        <input id="linguistic_variant" name="linguistic_variant" type="text" maxlength="120">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar como rascunho</button>
+    </form>
+  </section>
+{% endblock %}

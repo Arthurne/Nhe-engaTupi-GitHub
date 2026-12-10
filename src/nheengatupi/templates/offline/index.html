@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Estudo Offline (PWA) — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <input type="hidden" id="offline-csrf-token" value="{{ csrf_token }}">
+
+  <section class="section" aria-labelledby="titulo-offline">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">US07 · Progressive Web App e Segurança de Conteúdo</p>
+        <h1 id="titulo-offline">Central de Estudo Offline</h1>
+        <p class="lead">
+          Baixe apenas lições com validação editorial concluída (<strong>Validado</strong>) e áudios autênticos vinculados.
+          Os pacotes locais não contêm dados pessoais (UE19).
+        </p>
+      </div>
+      <span id="offline-network-state" class="badge">Verificando conexão...</span>
+    </div>
+
+    <div id="offline-status-banner" class="alert alert-info" role="status" hidden></div>
+
+    <div class="card">
+      <h2>O que funciona offline e o que exige internet</h2>
+      <ul>
+        <li><strong>Disponível offline após download concluído:</strong> leitura de etapas da lição, vocabulário validado e áudios pré-armazenados.</li>
+        <li><strong>Exige conexão com a internet:</strong> envio de quizzes em tempo real, pesquisa global no dicionário, cadastro/alteração de conta e sincronização de progresso com o servidor.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titulo-offline-pacotes">
+    <h2 id="titulo-offline-pacotes">Lições elegíveis para download offline</h2>
+    {% if overview.entries %}
+      <div class="card-grid">
+        {% for entry in overview.entries %}
+          <article
+            class="card"
+            data-offline-lesson-card="true"
+            data-lesson-id="{{ entry.lesson.id }}"
+            data-content-version="{{ entry.content_version }}"
+          >
+            <div class="section-header">
+              <h3>{{ entry.lesson.title }}</h3>
+              <span class="badge badge-success">Validado</span>
+            </div>
+            <p>{{ entry.lesson.summary }}</p>
+            <p class="muted">
+              Fonte: {{ entry.lesson.source_reference }} • Versão: <code>{{ entry.content_version }}</code>
+            </p>
+            <p data-offline-local-badge class="badge">Verificando armazenamento local...</p>
+
+            {% if entry.active_log %}
+              <p class="muted">
+                Último download registrado em {{ entry.active_log.downloaded_at.strftime("%d/%m/%Y %H:%M") }} UTC.
+              </p>
+            {% endif %}
+
+            <div class="hero-actions">
+              {% if entry.is_locked_premium %}
+                <a class="btn btn-secondary" href="/premium">Requer acesso Premium</a>
+              {% else %}
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-action="download-offline"
+                  data-lesson-id="{{ entry.lesson.id }}"
+                >
+                  Baixar para offline
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-action="open-offline"
+                  data-lesson-id="{{ entry.lesson.id }}"
+                  disabled
+                >
+                  Abrir offline
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-action="remove-offline"
+                  data-lesson-id="{{ entry.lesson.id }}"
+                  disabled
+                >
+                  Remover local
+                </button>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="card">Nenhuma lição validada e compatível com estudo offline está publicada no momento.</p>
+    {% endif %}
+  </section>
+
+  <section id="offline-reader-panel" class="section card" aria-labelledby="offline-reader-title" hidden>
+    <h2 id="offline-reader-title">Leitor offline</h2>
+    <p id="offline-reader-meta" class="muted"></p>
+    <div id="offline-reader-step" class="article-body"></div>
+    <div id="offline-reader-vocab"></div>
+    <div id="offline-reader-controls" class="hero-actions"></div>
+  </section>
+
+  <section class="section card" aria-labelledby="titulo-offline-sync">
+    <div class="section-header">
+      <div>
+        <h2 id="titulo-offline-sync">Sincronização e tratamento de conflitos</h2>
+        <p class="muted">
+          Ao reconectar, alterações offline são conciliadas preservando conclusões e etapas mais avançadas sem perda de progresso.
+        </p>
+      </div>
+      <button type="button" class="btn btn-primary" data-action="sync-offline">
+        Sincronizar agora
+      </button>
+    </div>
+
+    <h3>Fila local pendente</h3>
+    <ul id="offline-pending-list" class="activity-list"></ul>
+
+    <h3>Resultado da última sincronização</h3>
+    <ul id="offline-sync-results" class="activity-list"></ul>
+  </section>
+
+  <script src="/static/js/offline.js" defer></script>
+{% endblock %}

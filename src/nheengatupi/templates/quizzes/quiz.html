@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz: {{ quiz_run.lesson.title }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <nav class="breadcrumb" aria-label="Caminho de navegação">
+    <a href="/lessons">Lições</a> <span aria-hidden="true">/</span>
+    <a href="/lessons/{{ quiz_run.lesson.slug }}">{{ quiz_run.lesson.title }}</a> <span aria-hidden="true">/</span>
+    <span>Quiz</span>
+  </nav>
+
+  <section class="panel panel-narrow" aria-labelledby="titulo-quiz">
+    <div class="section-header">
+      <div>
+        <h1 id="titulo-quiz">Prática: {{ quiz_run.lesson.title }}</h1>
+        {% if quiz_run.attempt_number %}
+          <p class="muted"><small>Tentativa atual: #{{ quiz_run.attempt_number }}</small></p>
+        {% endif %}
+      </div>
+      {% if current_user and current_user.role.value in ["curator", "admin"] %}
+        <a class="btn btn-secondary btn-sm" href="/lessons/{{ quiz_run.lesson.slug }}/quiz/manage/new">Nova questão</a>
+      {% endif %}
+    </div>
+
+    {% if draft_created %}
+      <div class="alert alert-success" role="status">
+        Questão salva em estado <strong>Rascunho</strong>. Ela permanecerá oculta até validação editorial.
+      </div>
+    {% endif %}
+
+    {% if quiz_run.lesson.is_demo_data %}
+      <p><span class="badge badge-demo">Dado demonstrativo (não autêntico)</span></p>
+    {% endif %}
+
+    {% if quiz_run.total_questions == 0 %}
+      <div class="empty-state" role="status">
+        <p>Ainda não há questões validadas disponíveis para esta lição.</p>
+        <p><a class="btn btn-secondary" href="/lessons/{{ quiz_run.lesson.slug }}">Voltar para a lição</a></p>
+      </div>
+    {% else %}
+      <p class="step-counter">
+        Questão <strong>{{ quiz_run.current_index }}</strong> de <strong>{{ quiz_run.total_questions }}</strong>
+      </p>
+
+      <form
+        method="post"
+        action="/lessons/{{ quiz_run.lesson.slug }}/quiz/answer"
+        hx-post="/lessons/{{ quiz_run.lesson.slug }}/quiz/answer"
+        hx-target="#quiz-feedback-area"
+        hx-swap="innerHTML"
+        class="stack-form"
+      >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="question_id" value="{{ quiz_run.active_question.id }}">
+        <input type="hidden" name="quiz_state" value="{{ quiz_run.state_token }}">
+        {% if quiz_run.attempt_id %}
+          <input type="hidden" name="attempt_id" value="{{ quiz_run.attempt_id }}">
+        {% endif %}
+
+        <fieldset class="quiz-fieldset">
+          <legend>{{ quiz_run.active_question.prompt }}</legend>
+          <div class="quiz-options">
+            {% for option in quiz_run.active_question.options %}
+              <label class="quiz-option">
+                <input type="radio" name="option_id" value="{{ option.id }}" required>
+                <span>{{ option.option_text }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary">Confirmar resposta</button>
+      </form>
+
+      <div id="quiz-feedback-area" class="section" aria-live="polite">
+        {% if feedback %}
+          {% include "quizzes/_quiz_feedback.html" %}
+        {% endif %}
+      </div>
+
+      {% if quiz_run.previous_attempts %}
+        <hr class="divider">
+        <section aria-labelledby="titulo-tentativas">
+          <h2 id="titulo-tentativas">Suas tentativas anteriores nesta lição</h2>
+          <ul>
+            {% for prev in quiz_run.previous_attempts %}
+              <li>
+                Tentativa #{{ prev.attempt_number }}: {{ prev.correct_answers }}/{{ prev.total_questions }} ({{ prev.score_percent }}%)
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    {% endif %}
+  </section>
+{% endblock %}

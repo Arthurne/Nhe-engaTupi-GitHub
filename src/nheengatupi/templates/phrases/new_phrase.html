@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastrar Frase Cotidiana — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel panel-narrow" aria-labelledby="titulo-nova-frase">
+    <h1 id="titulo-nova-frase">Cadastrar Frase Cotidiana (Rascunho)</h1>
+    <p class="muted">Toda frase nasce em estado <strong>Rascunho</strong> e exige revisão editorial antes da publicação.</p>
+
+    {% if error %}
+      <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/phrases/manage/new" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-field">
+        <label for="category">Categoria</label>
+        <input id="category" name="category" type="text" required minlength="2" maxlength="100">
+      </div>
+
+      <div class="form-field">
+        <label for="phrase_tupi">Frase</label>
+        <textarea id="phrase_tupi" name="phrase_tupi" rows="2" required minlength="2"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="translation_pt">Tradução em Português</label>
+        <textarea id="translation_pt" name="translation_pt" rows="2" required minlength="2"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="source_reference">Fonte linguística / bibliográfica</label>
+        <input id="source_reference" name="source_reference" type="text" required minlength="3" maxlength="500">
+      </div>
+
+      <div class="form-field">
+        <label for="usage_context">Contexto de uso</label>
+        <input id="usage_context" name="usage_context" type="text" required minlength="3" maxlength="1000">
+      </div>
+
+      <div class="form-field">
+        <label for="linguistic_variant">Variante linguística (opcional)</label>
+        <input id="linguistic_variant" name="linguistic_variant" type="text" maxlength="120">
+      </div>
+
+      <div class="form-field">
+        <label for="uncertainty_note">Observações ou limitações (opcional)</label>
+        <textarea id="uncertainty_note" name="uncertainty_note" rows="2"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar frase em rascunho</button>
+    </form>
+  </section>
+{% endblock %}

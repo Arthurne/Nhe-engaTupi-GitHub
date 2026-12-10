@@ -1,0 +1,46 @@
+{% if view.place_error %}
+  <div class="alert alert-error" role="alert">{{ view.place_error }}</div>
+{% endif %}
+
+{% if not view.place_items %}
+  <div class="empty-state" role="status">
+    <h3>Nenhum município encontrado</h3>
+    <p>
+      Não encontramos registros em “Nomes de lugares da Paraíba” para
+      <strong>“{{ view.place_query }}”</strong>.
+      Lembre-se de que Rio Tinto, Baía da Traição e Marcação não constam na obra de referência.
+    </p>
+    <p>
+      <a
+        class="btn btn-secondary"
+        href="/dicionario{% if view.query or view.selected_category %}?{% endif %}{% if view.query %}q={{ view.query | urlencode }}{% endif %}{% if view.query and view.selected_category %}&{% endif %}{% if view.selected_category %}categoria={{ view.selected_category | urlencode }}{% endif %}#nomes-lugares-paraiba"
+      >
+        Mostrar todos os {{ view.total_places_catalog }} municípios
+      </a>
+    </p>
+  </div>
+{% else %}
+  <p class="muted">
+    <small>
+      Exibindo {{ view.total_places }} de {{ view.total_places_catalog }} município(s) paraibano(s) de origem tupi.
+    </small>
+  </p>
+
+  <div class="card-grid places-grid">
+    {% for place in view.place_items %}
+      <article class="card">
+        <div>
+          <div class="report-meta">
+            <span class="badge">Município</span>
+          </div>
+          <h3 class="tupi-word">{{ place.municipality }}</h3>
+          <p class="place-field"><strong>Elementos em tupi:</strong> <span class="tupi-inline">{{ place.tupi_elements }}</span></p>
+          <p class="place-field"><strong>Significado:</strong> {{ place.meaning_pt }}</p>
+          {% if place.observation %}
+            <p class="muted place-field"><small><strong>Observação:</strong> {{ place.observation }}</small></p>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% endif %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Resultado do Quiz — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel panel-narrow" aria-labelledby="titulo-resultado">
+    <h1 id="titulo-resultado">{{ summary.headline }}</h1>
+
+    <div class="alert alert-success" role="status">
+      <p>
+        Você acertou <strong>{{ summary.correct_answers }}</strong> de <strong>{{ summary.total_questions }}</strong> questões ({{ summary.score_percent }}%).
+      </p>
+      <p>{{ summary.encouragement_message }}</p>
+    </div>
+
+    {% if summary.saved_to_account %}
+      <p class="muted">
+        Tentativa #{{ summary.attempt_number }} salva de forma privada em seu histórico.
+      </p>
+    {% else %}
+      <p class="muted">
+        Você praticou no modo visitante, sem coleta de dados pessoais (UE15). Para guardar seu histórico privado, é possível <a href="/auth/register">criar uma conta opcional</a>.
+      </p>
+    {% endif %}
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/lessons/{{ summary.lesson.slug }}/quiz?new=1">Refazer quiz (nova tentativa)</a>
+      <a class="btn btn-secondary" href="/lessons/{{ summary.lesson.slug }}">Rever lição</a>
+      {% if current_user %}
+        <a class="btn btn-secondary" href="/progress">Ver meu progresso</a>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

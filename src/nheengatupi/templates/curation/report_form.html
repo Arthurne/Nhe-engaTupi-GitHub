@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Sinalizar erro ou contexto — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel panel-narrow" aria-labelledby="titulo-sinalizacao">
+    <h1 id="titulo-sinalizacao">Sinalizar erro ou contexto cultural</h1>
+    <p class="muted">
+      Encontrou alguma palavra sem fonte, grafia divergente, pronúncia incerta ou explicação cultural que precisa de revisão? Registre sua observação para avaliação da equipe (UE13).
+    </p>
+
+    <div id="report-feedback">
+      {% if submitted %}
+        {% include "curation/_report_submitted.html" %}
+      {% endif %}
+    </div>
+
+    {% if error %}
+    <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form
+      method="post"
+      action="/curation/report"
+      hx-post="/curation/report"
+      hx-target="#report-feedback"
+      hx-swap="innerHTML"
+      class="stack-form"
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-field">
+        <label for="target_type">Área do conteúdo</label>
+        <select id="target_type" name="target_type">
+          {% for value, label in target_types.items() %}
+            <option value="{{ value.value }}" {% if value == selected_target_type %}selected{% endif %}>
+              {{ label }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="target_reference">Palavra, lição ou título do conteúdo <span aria-hidden="true">*</span></label>
+        <input
+          id="target_reference"
+          name="target_reference"
+          type="text"
+          required
+          minlength="2"
+          maxlength="200"
+          value="{{ form_target_reference }}"
+          placeholder="Ex.: Lição 1 ou termo pesquisado"
+        >
+      </div>
+
+      <div class="form-field">
+        <label for="description">Descreva o problema ou sugestão de fonte <span aria-hidden="true">*</span></label>
+        <textarea
+          id="description"
+          name="description"
+          rows="4"
+          required
+          minlength="10"
+          maxlength="2000"
+          placeholder="Explique o que precisa de revisão e, se possível, indique uma referência bibliográfica."
+        >{{ form_description }}</textarea>
+        <small class="field-help">Não é necessário ter conta para enviar uma sinalização (UE15).</small>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Enviar sinalização</button>
+    </form>
+  </section>
+{% endblock %}

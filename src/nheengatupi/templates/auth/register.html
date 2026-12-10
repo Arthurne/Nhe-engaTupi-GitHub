@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Criar conta opcional — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel panel-narrow" aria-labelledby="titulo-cadastro">
+    <h1 id="titulo-cadastro">Criar conta opcional</h1>
+    <p class="muted">
+      Você não precisa criar conta para consultar conteúdos públicos básicos. A conta serve apenas para salvar seu progresso individual, revisões e metas de forma privada.
+    </p>
+
+    {% if error %}
+    <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/auth/register" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-field">
+        <label for="email">E-mail <span aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" required autocomplete="email" value="{{ form_email }}">
+        <small class="field-help">Necessário apenas para identificar sua conta e recuperar sua sessão.</small>
+      </div>
+
+      <div class="form-field">
+        <label for="display_name">Como prefere ser chamado(a) (opcional)</label>
+        <input id="display_name" name="display_name" type="text" maxlength="100" autocomplete="nickname" value="{{ form_display_name }}">
+        <small class="field-help">Opcional. Deixe em branco se preferir não informar nome.</small>
+      </div>
+
+      <div class="form-field">
+        <label for="password">Senha <span aria-hidden="true">*</span></label>
+        <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password">
+        <small class="field-help">Mínimo de 8 caracteres. Armazenada exclusivamente com hash seguro Argon2id.</small>
+      </div>
+
+      <div class="form-check">
+        <input id="privacy_accepted" name="privacy_accepted" type="checkbox" value="true" required>
+        <label for="privacy_accepted">
+          Compreendo que meus registros de estudo são privados por padrão e não serão compartilhados sem meu consentimento.
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Criar conta</button>
+    </form>
+
+    <p class="form-footer">Já possui conta? <a href="/auth/login">Entrar</a></p>
+  </section>
+{% endblock %}

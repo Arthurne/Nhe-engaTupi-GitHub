@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Dicionário Tupi — Vocabulário do povo Potiguara da Paraíba — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-dicionario-potiguara">
+    <div class="section-header">
+      <div>
+        <h1 id="titulo-dicionario-potiguara">Dicionário Tupi–Português</h1>
+        <p class="muted">{{ view.metadata.title }}</p>
+      </div>
+      <a class="btn btn-secondary btn-sm" href="#nomes-lugares-paraiba">Ir para Nomes de lugares da Paraíba</a>
+    </div>
+
+    <div class="alert alert-info" role="note">
+      <p class="dict-note-line">
+        <strong>Fonte e referência linguística:</strong> {{ view.metadata.title }}.
+        {{ view.metadata.language_disclaimer }}
+      </p>
+      <p class="dict-note-line">
+        <small>{{ view.metadata.fidelity_note }}</small>
+      </p>
+    </div>
+
+    <form
+      method="get"
+      action="/dicionario"
+      hx-get="/dicionario"
+      hx-target="#tupi-vocab-results"
+      hx-swap="innerHTML"
+      hx-push-url="true"
+      hx-indicator="#tupi-vocab-loading"
+      class="search-form"
+      role="search"
+      aria-label="Pesquisar no vocabulário tupi-português"
+    >
+      {% if view.place_query %}
+        <input type="hidden" name="lugar_q" value="{{ view.place_query }}">
+      {% endif %}
+      <div class="search-row">
+        <label for="tupi-vocab-query" class="sr-only">Pesquisar palavra em Tupi ou significado em português</label>
+        <input
+          id="tupi-vocab-query"
+          name="q"
+          type="search"
+          maxlength="120"
+          value="{{ view.query }}"
+          placeholder="Pesquisar palavra em Tupi ou significado em português..."
+        >
+        <label for="tupi-vocab-category" class="sr-only">Filtrar por categoria</label>
+        <select id="tupi-vocab-category" name="categoria" class="search-select">
+          <option value="">Todas as categorias</option>
+          {% for cat in view.categories %}
+            <option value="{{ cat }}" {% if view.selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">Consultar</button>
+        {% if view.query or view.selected_category %}
+          <a
+            class="btn btn-secondary"
+            href="/dicionario{% if view.place_query %}?lugar_q={{ view.place_query | urlencode }}{% endif %}"
+          >
+            Limpar
+          </a>
+        {% endif %}
+      </div>
+      <span id="tupi-vocab-loading" class="htmx-indicator muted" role="status">Consultando vocabulário...</span>
+    </form>
+
+    <div id="tupi-vocab-results" class="section">
+      {% include "tupi_dictionary/_vocab_results.html" %}
+    </div>
+  </section>
+
+  <section id="nomes-lugares-paraiba" class="panel section" aria-labelledby="titulo-lugares-paraiba">
+    <div class="section-header">
+      <div>
+        <h2 id="titulo-lugares-paraiba">Nomes de lugares da Paraíba</h2>
+        <p class="muted">{{ view.metadata.places_intro }}</p>
+      </div>
+    </div>
+
+    <form
+      method="get"
+      action="/dicionario#nomes-lugares-paraiba"
+      hx-get="/dicionario"
+      hx-target="#tupi-places-results"
+      hx-swap="innerHTML"
+      hx-push-url="true"
+      hx-indicator="#tupi-places-loading"
+      class="search-form"
+      role="search"
+      aria-label="Pesquisar municípios paraibanos de origem tupi"
+    >
+      {% if view.query %}
+        <input type="hidden" name="q" value="{{ view.query }}">
+      {% endif %}
+      {% if view.selected_category %}
+        <input type="hidden" name="categoria" value="{{ view.selected_category }}">
+      {% endif %}
+      <div class="search-row">
+        <label for="tupi-place-query" class="sr-only">Pesquisar município, elemento em tupi ou significado</label>
+        <input
+          id="tupi-place-query"
+          name="lugar_q"
+          type="search"
+          maxlength="120"
+          value="{{ view.place_query }}"
+          placeholder="Pesquisar município, elemento em tupi, significado ou observação..."
+        >
+        <button type="submit" class="btn btn-primary">Buscar lugar</button>
+        {% if view.place_query %}
+          <a
+            class="btn btn-secondary"
+            href="/dicionario{% if view.query or view.selected_category %}?{% endif %}{% if view.query %}q={{ view.query | urlencode }}{% endif %}{% if view.query and view.selected_category %}&{% endif %}{% if view.selected_category %}categoria={{ view.selected_category | urlencode }}{% endif %}#nomes-lugares-paraiba"
+          >
+            Limpar
+          </a>
+        {% endif %}
+      </div>
+      <span id="tupi-places-loading" class="htmx-indicator muted" role="status">Buscando nomes de lugares...</span>
+    </form>
+
+    <div id="tupi-places-results" class="section">
+      {% include "tupi_dictionary/_places_results.html" %}
+    </div>
+  </section>
+
+  <section class="panel section" aria-labelledby="titulo-fontes-dicionario">
+    <details class="dict-meta-details">
+      <summary id="titulo-fontes-dicionario">Sobre este dicionário, grafia e fontes publicadas</summary>
+      <div class="provenance-box">
+        <p><strong>Situação atual:</strong> {{ view.metadata.current_situation }}</p>
+        <p><strong>Grafia:</strong> {{ view.metadata.orthography_note }}</p>
+        <p><strong>Escopo:</strong> {{ view.metadata.scope_note }}</p>
+        <p><strong>Fontes:</strong></p>
+        <ul class="dict-sources-list">
+          {% for ref in view.metadata.references %}
+            <li><strong>{{ ref.label }}:</strong> {{ ref.citation }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </details>
+  </section>
+{% endblock %}

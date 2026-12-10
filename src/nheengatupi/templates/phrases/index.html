@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Frases Cotidianas — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-frases">
+    <div class="section-header">
+      <div>
+        <h1 id="titulo-frases">Frases Cotidianas (US11)</h1>
+        <p class="muted">
+          Expressões organizadas por categoria com tradução, contexto cultural de uso, fonte e status de validação (UE11, UE12, UE25).
+        </p>
+      </div>
+      {% if current_user and current_user.role.value in ["curator", "admin"] %}
+        <a class="btn btn-secondary btn-sm" href="/phrases/manage/new">Cadastrar frase (rascunho)</a>
+      {% endif %}
+    </div>
+
+    {% if listing.categories %}
+      <nav class="filter-bar" aria-label="Filtrar frases por categoria">
+        <a
+          class="btn btn-sm {% if not listing.selected_category %}btn-primary{% else %}btn-secondary{% endif %}"
+          href="/phrases"
+        >
+          Todas as categorias
+        </a>
+        {% for cat in listing.categories %}
+          <a
+            class="btn btn-sm {% if listing.selected_category == cat %}btn-primary{% else %}btn-secondary{% endif %}"
+            href="/phrases?category={{ cat | urlencode }}"
+          >
+            {{ cat }}
+          </a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+
+    {% if not listing.items %}
+      <div class="empty-state" role="status">
+        <h2>Nenhuma frase validada disponível para esta seleção</h2>
+        <p>Expressões sem validação editorial não são exibidas como autênticas.</p>
+      </div>
+    {% else %}
+      <div class="card-grid">
+        {% for item in listing.items %}
+          <article class="card">
+            <div>
+              <div class="report-meta">
+                <span class="badge">{{ item.phrase.category }}</span>
+                <span class="badge badge-active">{{ status_labels.get(item.phrase.validation_status, item.phrase.validation_status.value) }}</span>
+                {% if item.phrase.linguistic_variant %}
+                  <span class="badge">{{ item.phrase.linguistic_variant }}</span>
+                {% endif %}
+                {% if item.phrase.is_demo_data %}
+                  <span class="badge badge-demo">Dado demonstrativo</span>
+                {% endif %}
+              </div>
+              <h2 class="tupi-word">{{ item.phrase.phrase_tupi }}</h2>
+              <p><strong>Tradução:</strong> {{ item.phrase.translation_pt }}</p>
+              <p><strong>Contexto de uso:</strong> {{ item.phrase.usage_context }}</p>
+              {% set audio_info = item.audio_info %}
+              {% include "audio/_player.html" %}
+              {% if item.phrase.uncertainty_note %}
+                <p class="muted"><small><strong>Observação:</strong> {{ item.phrase.uncertainty_note }}</small></p>
+              {% endif %}
+              <p class="muted"><small><strong>Fonte:</strong> {{ item.phrase.source_reference }}</small></p>
+            </div>
+            <a href="/curation/report?target_type=everyday_phrase&target_reference={{ item.phrase.phrase_tupi | urlencode }}">
+              <small>Sinalizar erro ou contexto (UE13)</small>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+
+      {% if listing.total_pages > 1 %}
+        <nav class="step-navigation" aria-label="Paginação de frases cotidianas">
+          <div>
+            {% if listing.has_prev %}
+              <a
+                class="btn btn-secondary btn-sm"
+                href="/phrases?{% if listing.selected_category %}category={{ listing.selected_category | urlencode }}&{% endif %}page={{ listing.page - 1 }}"
+              >
+                Página anterior
+              </a>
+            {% endif %}
+          </div>
+          <div>
+            {% if listing.has_next %}
+              <a
+                class="btn btn-secondary btn-sm"
+                href="/phrases?{% if listing.selected_category %}category={{ listing.selected_category | urlencode }}&{% endif %}page={{ listing.page + 1 }}"
+              >
+                Próxima página
+              </a>
+            {% endif %}
+          </div>
+        </nav>
+      {% endif %}
+    {% endif %}
+  </section>
+{% endblock %}

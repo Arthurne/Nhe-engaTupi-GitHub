@@ -1,0 +1,79 @@
+{% if search_error %}
+  <div class="alert alert-error" role="alert">{{ search_error }}</div>
+{% endif %}
+
+{% if not result.items %}
+  <div class="empty-state" role="status">
+    {% if result.query %}
+      <h2>Nenhum verbete encontrado</h2>
+      <p>
+        Não encontramos entradas publicadas para <strong>“{{ result.query }}”</strong>. Tente outro termo ou consulte as grafias disponíveis.
+      </p>
+      <p><a class="btn btn-secondary" href="/dictionary">Limpar busca</a></p>
+    {% else %}
+      <h2>Dicionário sem verbetes publicados no momento</h2>
+      <p>Novas palavras só ficam visíveis após validação editorial e identificação de fontes.</p>
+    {% endif %}
+  </div>
+{% else %}
+  <p class="muted">
+    <small>
+      Exibindo {{ result.items | length }} de {{ result.total }} verbete(s) (página {{ result.page }} de {{ result.total_pages }}).
+    </small>
+  </p>
+
+  <div class="card-grid">
+    {% for entry in result.items %}
+      <article class="card">
+        <div>
+          <div class="report-meta">
+            {% if entry.grammatical_class %}
+              <span class="badge">{{ entry.grammatical_class }}</span>
+            {% endif %}
+            {% if entry.linguistic_variant %}
+              <span class="badge">{{ entry.linguistic_variant }}</span>
+            {% endif %}
+            {% if entry.is_demo_data %}
+              <span class="badge badge-demo">Dado demonstrativo</span>
+            {% endif %}
+          </div>
+          <h2>{{ entry.term_tupi }}</h2>
+          <p><strong>{{ entry.meaning_pt }}</strong></p>
+          <p class="muted">{{ entry.usage_context }}</p>
+          <p class="muted"><small><strong>Fonte:</strong> {{ entry.source_reference }}</small></p>
+        </div>
+        <a
+          class="btn btn-secondary btn-sm"
+          href="/dictionary/{{ entry.id }}?q={{ result.query | urlencode }}&page={{ result.page }}"
+        >
+          Ver detalhes e contexto
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+
+  {% if result.total_pages > 1 %}
+    <nav class="step-navigation" aria-label="Paginação do dicionário">
+      <div>
+        {% if result.has_prev %}
+          <a
+            class="btn btn-secondary btn-sm"
+            href="/dictionary?q={{ result.query | urlencode }}&page={{ result.page - 1 }}"
+          >
+            Página anterior
+          </a>
+        {% endif %}
+      </div>
+      <div>
+        {% if result.has_next %}
+          <a
+            class="btn btn-secondary btn-sm"
+            href="/dictionary?q={{ result.query | urlencode }}&page={{ result.page + 1 }}"
+          >
+            Próxima página
+          </a>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
+{% endif %}

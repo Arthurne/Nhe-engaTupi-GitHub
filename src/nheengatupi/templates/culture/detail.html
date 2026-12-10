@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <nav class="breadcrumb" aria-label="Caminho de navegação">
+    <a href="/culture">História e Cultura</a> <span aria-hidden="true">/</span> <span>{{ article.title }}</span>
+  </nav>
+
+  <article class="panel" aria-labelledby="titulo-artigo">
+    <div class="report-meta">
+      <span class="badge badge-active">Status: {{ status_label }}</span>
+      {% if article.cultural_region_or_people %}
+        <span class="badge">Contexto: {{ article.cultural_region_or_people }}</span>
+      {% endif %}
+      {% if article.is_demo_data %}
+        <span class="badge badge-demo">Dado demonstrativo (não autêntico)</span>
+      {% endif %}
+    </div>
+
+    <h1 id="titulo-artigo">{{ article.title }}</h1>
+    <p class="lead">{{ article.summary }}</p>
+
+    <div class="article-body">
+      {% for paragraph in article.body_text.split('\n') %}
+        {% if paragraph.strip() %}
+          <p>{{ paragraph }}</p>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if article.uncertainty_note %}
+      <div class="alert alert-info" role="note">
+        <strong>Divergências ou limites conhecidos (UE21):</strong> {{ article.uncertainty_note }}
+      </div>
+    {% endif %}
+
+    <aside class="provenance-box" aria-label="Fontes e referências">
+      <h2>Fontes, Contexto e Validação</h2>
+      <p><strong>Contexto cultural:</strong> {{ article.usage_context }}</p>
+      <p><strong>Fonte principal:</strong> {{ article.source_reference }}</p>
+      {% if article.validated_by %}
+        <p><strong>Responsável pela validação:</strong> {{ article.validated_by }}</p>
+      {% endif %}
+      {% if article.references_list %}
+        <p><strong>Referências complementares:</strong> {{ article.references_list }}</p>
+      {% endif %}
+      <p>
+        <a href="/curation/report?target_type=cultural_article&target_reference={{ article.slug }}">
+          Sinalizar erro ou sugerir correção editorial (UE13)
+        </a>
+      </p>
+    </aside>
+  </article>
+{% endblock %}

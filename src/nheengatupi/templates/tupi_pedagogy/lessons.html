@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}10 Lições de Tupi Antigo — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-licoes-tupi">
+    <div class="section-header">
+      <div>
+        <h1 id="titulo-licoes-tupi">10 Lições de Tupi Antigo</h1>
+        <p class="muted">
+          Conteúdo baseado exclusivamente no documento <em>“{{ source_note.title }}”</em>.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-sm" href="/quizzes-tupi">Praticar com os 20 Quizzes</a>
+        <a class="btn btn-secondary btn-sm" href="/dicionario">Consultar Dicionário Tupi</a>
+      </div>
+    </div>
+
+    <div class="alert alert-info" role="note">
+      <p class="dict-note-line"><strong>Referência linguística:</strong> {{ source_note.disclaimer }}</p>
+      <p class="dict-note-line"><small>{{ source_note.places_disclaimer }}</small></p>
+    </div>
+
+    <nav class="filter-bar" aria-label="Índice das 10 lições">
+      {% for lesson in lessons %}
+        <a class="btn btn-sm btn-secondary" href="#licao-{{ lesson.number }}">
+          Lição {{ lesson.number }}
+        </a>
+      {% endfor %}
+    </nav>
+
+    <div class="pedagogy-lessons-list">
+      {% for lesson in lessons %}
+        <article id="licao-{{ lesson.number }}" class="lesson-step-box pedagogy-lesson-card">
+          <div class="section-header">
+            <div>
+              <div class="report-meta">
+                <span class="badge badge-active">Lição {{ lesson.number }} de {{ lessons | length }}</span>
+                {% if lesson.is_place_names_lesson %}
+                  <span class="badge">Nomes de lugares da Paraíba</span>
+                {% endif %}
+              </div>
+              <h2>Lição {{ lesson.number }} — {{ lesson.title }}</h2>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="/licoes/{{ lesson.number }}">Abrir lição isolada</a>
+          </div>
+
+          {% include "tupi_pedagogy/_lesson_body.html" %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

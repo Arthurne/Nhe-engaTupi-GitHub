@@ -1,0 +1,9 @@
+{% if error_message %}
+  <div class="alert alert-error" role="alert">{{ error_message }}</div>
+{% elif feedback %}
+  <div class="alert {% if feedback.is_correct %}alert-success{% else %}alert-info{% endif %}" role="status">
+    <h3>{{ feedback.headline }}</h3>
+    <p>{{ feedback.message }}</p>
+    <p><strong>Explicação:</strong> {{ feedback.explanation }}</p>
+  </div>
+{% endif %}

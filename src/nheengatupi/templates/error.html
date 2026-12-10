@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Erro {{ status_code }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel panel-narrow" aria-labelledby="titulo-erro">
+    <h1 id="titulo-erro">Não foi possível concluir sua solicitação</h1>
+    <p class="alert alert-error" role="alert">{{ error_message }}</p>
+    <p><a class="btn btn-secondary" href="/">Voltar à página inicial</a></p>
+  </section>
+{% endblock %}

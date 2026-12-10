@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}20 Quizzes de Tupi Antigo — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-quizzes-tupi">
+    <div class="section-header">
+      <div>
+        <h1 id="titulo-quizzes-tupi">20 Quizzes de Tupi Antigo</h1>
+        <p class="muted">
+          Escolha uma alternativa em cada questão e clique em <strong>Verificar resposta</strong> para conferir o resultado e a explicação fiel à fonte.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-secondary btn-sm" href="/licoes">Estudar as 10 Lições</a>
+        <a class="btn btn-secondary btn-sm" href="/dicionario">Consultar Dicionário</a>
+      </div>
+    </div>
+
+    <div class="alert alert-info" role="note">
+      <p class="dict-note-line">
+        <strong>Fonte:</strong> {{ source_note.title }}. {{ source_note.disclaimer }}
+      </p>
+    </div>
+
+    <div class="pedagogy-quizzes-list">
+      {% for quiz in quizzes %}
+        {% set feedback = feedback_by_number.get(quiz.number) %}
+        {% set error_message = error_by_number.get(quiz.number) %}
+        {% set selected_opt = selected_by_number.get(quiz.number, "") %}
+        <article id="quiz-{{ quiz.number }}" class="lesson-step-box pedagogy-quiz-card">
+          <form
+            method="post"
+            action="/quizzes-tupi/{{ quiz.number }}/check#quiz-{{ quiz.number }}"
+            hx-post="/quizzes-tupi/{{ quiz.number }}/check"
+            hx-target="#quiz-tupi-feedback-{{ quiz.number }}"
+            hx-swap="innerHTML"
+            class="stack-form"
+          >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <fieldset class="quiz-fieldset">
+              <legend>Quiz {{ quiz.number }} — {{ quiz.prompt }}</legend>
+              <div class="quiz-options">
+                {% for option in quiz.options %}
+                  <label class="quiz-option">
+                    <input
+                      type="radio"
+                      name="selected_option"
+                      value="{{ option.key }}"
+                      {% if selected_opt == option.key %}checked{% endif %}
+                      required
+                    >
+                    <span><strong>{{ option.key }})</strong> {{ option.text }}</span>
+                  </label>
+                {% endfor %}
+              </div>
+            </fieldset>
+
+            <div>
+              <button type="submit" class="btn btn-primary btn-sm">Verificar resposta</button>
+            </div>
+          </form>
+
+          <div id="quiz-tupi-feedback-{{ quiz.number }}" class="pedagogy-quiz-feedback" aria-live="polite">
+            {% if feedback or error_message %}
+              {% include "tupi_pedagogy/_quiz_feedback.html" %}
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

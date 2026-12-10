@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Início — {{ app_name }}{% endblock %}
+
+{% block content %}
+  {% if account_deleted %}
+  <div class="alert alert-success" role="status">
+    Seus dados pessoais foram anonimizados e sua conta foi encerrada com segurança. Você pode continuar consultando conteúdos públicos básicos normalmente.
+  </div>
+  {% endif %}
+
+  <section class="hero" aria-labelledby="titulo-hero">
+    <p class="eyebrow">Educação · Cultura · Acessibilidade</p>
+    <h1 id="titulo-hero">Aprenda a língua Tupi com contexto histórico e responsabilidade editorial</h1>
+    <p class="lead">
+      O Nhe’engaTupi organiza lições introdutórias, vocabulário, contexto cultural e prática ativa respeitando fontes linguísticas e sua privacidade.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/lessons">Explorar lições básicas</a>
+      {% if current_user %}
+        <a class="btn btn-secondary" href="/account/privacy">Gerenciar minha privacidade</a>
+      {% else %}
+        <a class="btn btn-secondary" href="/auth/register">Criar conta opcional</a>
+        <a class="btn btn-secondary" href="/auth/login">Já tenho conta</a>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titulo-modulos">
+    <h2 id="titulo-modulos">Estrutura da plataforma</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3>Lições e Quizzes</h3>
+        <p>Trilhas introdutórias acessíveis sem exigência de cadastro prévio (UE15) e exercícios com feedback respeitoso (UE04, UE20).</p>
+        <div class="hero-actions">
+          <span class="badge badge-active">Ativo · Etapa 2</span>
+          <a class="badge badge-active" href="/licoes">10 Lições Tupi</a>
+          <a class="badge badge-active" href="/quizzes-tupi">20 Quizzes Tupi</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>História, Cultura e Áudio</h3>
+        <p>Conteúdos histórico-culturais com fonte e contexto (US03) e áudios validados com alternativa textual (US04, UE17).</p>
+        <a class="badge badge-active" href="/culture">Ativo · Etapa 4</a>
+      </article>
+      <article class="card">
+        <h3>Progresso Privado e Revisão</h3>
+        <p>Acompanhamento individual privado por padrão, histórico de atividades e revisão sem exposição de erros (UE01, UE10, UE14).</p>
+        {% if current_user %}
+          <a class="badge badge-active" href="/progress">Ativo · Ver progresso</a>
+        {% else %}
+          <a class="badge badge-active" href="/auth/login">Ativo · Requer conta</a>
+        {% endif %}
+      </article>
+      <article class="card">
+        <h3>Dicionário e Frases Cotidianas</h3>
+        <p>Consulta Tupi–Português tolerante a acentos (US09) e frases por categoria com fontes e validação editorial (US11).</p>
+        <div class="hero-actions">
+          <a class="badge badge-active" href="/dictionary">Dicionário</a>
+          <a class="badge badge-active" href="/dicionario">Dicionário Tupi (Potiguara)</a>
+          <a class="badge badge-active" href="/phrases">Frases</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Offline, Metas e Planos</h3>
+        <p>Pacotes offline validados sem dados pessoais (US07), metas ajustáveis sem culpa (US08) e transparência Premium (US10).</p>
+        <div class="hero-actions">
+          {% if current_user %}
+            <a class="badge badge-active" href="/offline">Offline</a>
+            <a class="badge badge-active" href="/goals">Metas</a>
+          {% endif %}
+          <a class="badge badge-active" href="/premium">Planos</a>
+        </div>
+      </article>
+    </div>
+  </section>
+{% endblock %}

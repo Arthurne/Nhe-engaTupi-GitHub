@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Planos e Transparência Premium — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="section" aria-labelledby="titulo-premium">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">US10 · Transparência Comercial (UE05, UE16)</p>
+        <h1 id="titulo-premium">Planos de Acesso — Gratuito e Premium</h1>
+        <p class="lead">
+          O aprendizado introdutório da língua Tupi, dicionário e conteúdos culturais validados permanecem gratuitos.
+          Esta página apresenta comparação transparente e um modo demonstrativo sem cobrança real.
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="/lessons">Ver lições disponíveis</a>
+    </div>
+
+    {% if activated %}
+      <div class="alert alert-success" role="status">
+        Acesso Premium demonstrativo ativado após sua confirmação explícita. Nenhuma cobrança real foi realizada.
+      </div>
+    {% endif %}
+
+    {% if canceled %}
+      <div class="alert alert-info" role="status">
+        Assinatura demonstrativa cancelada. Você continua com acesso completo ao Plano Gratuito.
+      </div>
+    {% endif %}
+
+    {% if error %}
+      <div class="alert alert-error" role="alert">
+        {{ error }}
+      </div>
+    {% endif %}
+
+    <div class="card-grid">
+      {% for plan in overview.plans %}
+        <article class="card">
+          <div class="section-header">
+            <h2>{{ plan.name }}</h2>
+            {% if plan.is_demo_pricing %}
+              <span class="badge badge-warning">Valor demonstrativo</span>
+            {% else %}
+              <span class="badge badge-success">Gratuito permanente</span>
+            {% endif %}
+          </div>
+          <p class="metric-value">{{ plan.price_display }}</p>
+          <p class="muted">{{ plan.billing_period_label }}</p>
+          <p>{{ plan.description }}</p>
+
+          <h3>Benefícios incluídos</h3>
+          <ul>
+            {% for benefit in plan.benefits_text.splitlines() %}
+              <li>{{ benefit }}</li>
+            {% endfor %}
+          </ul>
+
+          <h3>Condições transparentes</h3>
+          <p>{{ plan.conditions_text }}</p>
+
+          {% if plan.is_premium_tier %}
+            {% if not current_user %}
+              <a class="btn btn-secondary" href="/auth/login">Entre para gerenciar acesso Premium</a>
+            {% elif overview.has_active_premium %}
+              <p class="badge badge-success">Ativo na sua conta (demonstrativo)</p>
+              <form method="post" action="/premium/cancel">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="btn btn-secondary">Cancelar assinatura demonstrativa</button>
+              </form>
+            {% else %}
+              <form method="post" action="/premium/subscribe" class="form-stack">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="plan_code" value="{{ plan.code }}">
+                <label class="checkbox-row">
+                  <input type="checkbox" name="confirm_conditions" value="true" required>
+                  <span>Li e confirmo as condições acima: modo demonstrativo, sem cobrança real nem gateway financeiro conectado.</span>
+                </label>
+                <button type="submit" class="btn btn-primary">Confirmar e ativar acesso demonstrativo</button>
+              </form>
+            {% endif %}
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

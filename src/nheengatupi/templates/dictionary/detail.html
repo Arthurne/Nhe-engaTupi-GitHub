@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ view.entry.term_tupi }} — Dicionário — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <nav class="breadcrumb" aria-label="Caminho de navegação">
+    <a href="/dictionary?q={{ back_query | urlencode }}&page={{ back_page }}">Dicionário</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ view.entry.term_tupi }}</span>
+  </nav>
+
+  <article class="panel" aria-labelledby="titulo-verbete">
+    <div class="report-meta">
+      <span class="badge badge-active">Validado</span>
+      {% if view.entry.grammatical_class %}
+        <span class="badge">{{ view.entry.grammatical_class }}</span>
+      {% endif %}
+      {% if view.entry.linguistic_variant %}
+        <span class="badge">Variante: {{ view.entry.linguistic_variant }}</span>
+      {% endif %}
+      {% if view.entry.is_demo_data %}
+        <span class="badge badge-demo">Dado demonstrativo (não autêntico)</span>
+      {% endif %}
+    </div>
+
+    <h1 id="titulo-verbete" class="tupi-word">{{ view.entry.term_tupi }}</h1>
+    <p class="lead"><strong>Significado:</strong> {{ view.entry.meaning_pt }}</p>
+
+    {% set audio_info = view.audio_info %}
+    {% include "audio/_player.html" %}
+
+    {% if view.entry.example_usage %}
+      <p><strong>Exemplo de uso:</strong> {{ view.entry.example_usage }}</p>
+    {% endif %}
+
+    {% if view.entry.uncertainty_note %}
+      <div class="alert alert-info" role="note">
+        <strong>Divergências ou observações (UE21):</strong> {{ view.entry.uncertainty_note }}
+      </div>
+    {% endif %}
+
+    <aside class="provenance-box" aria-label="Contexto e fontes do verbete">
+      <p><strong>Contexto de uso:</strong> {{ view.entry.usage_context }}</p>
+      <p><strong>Fonte:</strong> {{ view.entry.source_reference }}</p>
+      {% if view.entry.validated_by %}
+        <p><strong>Validado por:</strong> {{ view.entry.validated_by }}</p>
+      {% endif %}
+      <p>
+        <a href="/curation/report?target_type=dictionary_entry&target_reference={{ view.entry.term_tupi | urlencode }}">
+          Sinalizar erro ou variante neste verbete (UE13)
+        </a>
+      </p>
+    </aside>
+
+    <p class="section">
+      <a class="btn btn-secondary" href="/dictionary?q={{ back_query | urlencode }}&page={{ back_page }}">
+        Voltar aos resultados
+      </a>
+    </p>
+  </article>
+{% endblock %}

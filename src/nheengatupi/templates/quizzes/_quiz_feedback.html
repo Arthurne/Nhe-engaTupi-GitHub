@@ -1,0 +1,38 @@
+<div class="alert {% if feedback.is_correct %}alert-success{% else %}alert-info{% endif %}" role="status">
+  <h2>{{ feedback.headline }}</h2>
+  <p>{{ feedback.respectful_message }}</p>
+  <p><strong>Explicação:</strong> {{ feedback.explanation_text }}</p>
+  <p class="muted"><small><strong>Fonte:</strong> {{ feedback.question.source_reference }}</small></p>
+</div>
+
+<div class="step-navigation">
+  <div>
+    {% if not feedback.is_correct %}
+      <a
+        class="btn btn-secondary"
+        href="/lessons/{{ feedback.lesson.slug }}/quiz?q={{ feedback.current_index }}&state={{ feedback.state_token | urlencode }}"
+      >
+        Tentar novamente
+      </a>
+    {% endif %}
+  </div>
+  <div>
+    {% if feedback.next_question_num %}
+      <a
+        class="btn btn-primary"
+        href="/lessons/{{ feedback.lesson.slug }}/quiz?q={{ feedback.next_question_num }}&state={{ feedback.state_token | urlencode }}"
+      >
+        Próxima questão
+      </a>
+    {% else %}
+      <form method="post" action="/lessons/{{ feedback.lesson.slug }}/quiz/complete" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="quiz_state" value="{{ feedback.state_token }}">
+        {% if feedback.attempt_id %}
+          <input type="hidden" name="attempt_id" value="{{ feedback.attempt_id }}">
+        {% endif %}
+        <button type="submit" class="btn btn-primary">Ver resultado final</button>
+      </form>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Lições Básicas — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-licoes">
+    <div class="section-header">
+      <div>
+        <h1 id="titulo-licoes">Módulos e Lições Básicas de Tupi</h1>
+        <p class="muted">
+          Estude em etapas curtas e organizadas. O acesso às lições básicas gratuitas não exige cadastro (UE15).
+        </p>
+      </div>
+      {% if current_user and current_user.role.value in ["curator", "admin"] %}
+        <a class="btn btn-secondary btn-sm" href="/lessons/manage/new">Cadastrar rascunho de lição</a>
+      {% endif %}
+    </div>
+
+    <div class="alert alert-info" role="note">
+      <strong>Lições de Tupi Antigo (Potiguara da Paraíba):</strong>
+      acesse as 10 lições temáticas com notas explicativas e vocabulário em
+      <a href="/licoes">10 Lições de Tupi Antigo</a>.
+    </div>
+
+    {% if draft_created %}
+      <div class="alert alert-success" role="status">
+        Lição cadastrada em estado <strong>Rascunho</strong>. Ela permanecerá oculta para estudantes até validação editorial.
+      </div>
+    {% endif %}
+
+    {% if catalog.modules %}
+      <nav class="filter-bar" aria-label="Filtrar lições por módulo">
+        <a
+          class="btn btn-sm {% if not catalog.selected_module_slug %}btn-primary{% else %}btn-secondary{% endif %}"
+          href="/lessons"
+        >
+          Todos os módulos
+        </a>
+        {% for mod in catalog.modules %}
+          <a
+            class="btn btn-sm {% if catalog.selected_module_slug == mod.slug %}btn-primary{% else %}btn-secondary{% endif %}"
+            href="/lessons?module={{ mod.slug }}"
+          >
+            {{ mod.title }}
+          </a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+
+    {% if not lessons %}
+      <div class="empty-state" role="status">
+        <h2>Nenhuma lição disponível no momento</h2>
+        <p>
+          Ainda não há lições validadas publicadas nesta instalação. Conteúdos linguísticos só são exibidos após revisão editorial e identificação de fontes.
+        </p>
+        <p><a class="btn btn-secondary" href="/">Voltar ao início</a></p>
+      </div>
+    {% else %}
+      <div class="card-grid">
+        {% for lesson in lessons %}
+          {% set prog = catalog.progress_by_lesson_id.get(lesson.id) %}
+          <article class="card">
+            <div>
+              <div class="report-meta">
+                <span class="badge">Etapa {{ lesson.level_order }} · {{ lesson.category }}</span>
+                {% if lesson.module %}
+                  <span class="badge">{{ lesson.module.title }}</span>
+                {% endif %}
+                {% if lesson.is_premium %}
+                  <span class="badge">Premium</span>
+                {% else %}
+                  <span class="badge badge-active">Disponível gratuitamente</span>
+                {% endif %}
+                {% if prog %}
+                  {% if prog.status.value == "completed" %}
+                    <span class="badge badge-active">Concluída</span>
+                  {% else %}
+                    <span class="badge">Em andamento · etapa {{ prog.last_step_order }}</span>
+                  {% endif %}
+                {% endif %}
+                {% if lesson.is_demo_data %}
+                  <span class="badge badge-demo">Dado demonstrativo (não autêntico)</span>
+                {% endif %}
+              </div>
+              <h2>{{ lesson.title }}</h2>
+              <p>{{ lesson.summary }}</p>
+              <p class="muted"><small><strong>Fonte:</strong> {{ lesson.source_reference }}</small></p>
+            </div>
+            {% if lesson.is_premium and not has_premium %}
+              <a class="btn btn-secondary" href="/premium">Acessar com Premium</a>
+            {% elif prog and prog.status.value == "in_progress" and prog.last_step_order > 1 %}
+              <a class="btn btn-primary" href="/lessons/{{ lesson.slug }}">Retomar etapa {{ prog.last_step_order }}</a>
+            {% else %}
+              <a class="btn btn-primary" href="/lessons/{{ lesson.slug }}">Abrir lição</a>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

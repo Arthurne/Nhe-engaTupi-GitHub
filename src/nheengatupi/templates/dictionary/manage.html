@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Administração Editorial: Dicionário e Frases — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-editorial">
+    <div class="section-header">
+      <div>
+        <h1 id="titulo-editorial">Administração de Palavras e Frases (5 Estados)</h1>
+        <p class="muted">Cadastre rascunhos e gerencie a revisão editorial antes da publicação pública.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-sm" href="/dictionary/manage/words/new">Novo verbete</a>
+        <a class="btn btn-secondary btn-sm" href="/phrases/manage/new">Nova frase cotidiana</a>
+      </div>
+    </div>
+
+    {% if saved %}
+      <div class="alert alert-success" role="status">Registro editorial salvo com sucesso.</div>
+    {% endif %}
+    {% if error %}
+      <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <nav class="filter-bar" aria-label="Filtrar por estado editorial">
+      <a class="btn btn-sm {% if status_filter is none %}btn-primary{% else %}btn-secondary{% endif %}" href="/dictionary/manage">Todos</a>
+      {% for st, label in status_labels.items() %}
+        <a
+          class="btn btn-sm {% if status_filter == st %}btn-primary{% else %}btn-secondary{% endif %}"
+          href="/dictionary/manage?status={{ st.value }}"
+        >
+          {{ label }}
+        </a>
+      {% endfor %}
+    </nav>
+
+    <h2>Verbetes do Dicionário ({{ entries | length }})</h2>
+    {% if not entries %}
+      <div class="empty-state"><p>Nenhum verbete encontrado neste estado.</p></div>
+    {% else %}
+      <div class="report-list">
+        {% for entry in entries %}
+          {% set next_states = allowed_transitions.get(entry.validation_status, []) %}
+          <article class="card">
+            <div class="report-meta">
+              <span class="badge">{{ status_labels.get(entry.validation_status, entry.validation_status.value) }}</span>
+              {% if entry.linguistic_variant %}
+                <span class="badge">{{ entry.linguistic_variant }}</span>
+              {% endif %}
+            </div>
+            <h3>{{ entry.term_tupi }} — {{ entry.meaning_pt }}</h3>
+            <p class="muted"><small><strong>Fonte:</strong> {{ entry.source_reference }}</small></p>
+            {% if next_states %}
+              <form method="post" action="/dictionary/manage/words/{{ entry.id }}/status" class="stack-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="form-field">
+                  <label for="w-status-{{ entry.id }}">Mover para estado</label>
+                  <select id="w-status-{{ entry.id }}" name="target_status">
+                    {% for st in next_states %}
+                      <option value="{{ st.value }}">{{ status_labels.get(st, st.value) }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="w-note-{{ entry.id }}">Nota editorial (opcional)</label>
+                  <input id="w-note-{{ entry.id }}" name="note" type="text" maxlength="1000">
+                </div>
+                <button type="submit" class="btn btn-secondary btn-sm">Aplicar transição</button>
+              </form>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <hr class="divider">
+
+    <h2>Frases Cotidianas ({{ phrases | length }})</h2>
+    {% if not phrases %}
+      <div class="empty-state"><p>Nenhuma frase encontrada neste estado.</p></div>
+    {% else %}
+      <div class="report-list">
+        {% for phrase in phrases %}
+          {% set next_states = allowed_transitions.get(phrase.validation_status, []) %}
+          <article class="card">
+            <div class="report-meta">
+              <span class="badge">{{ status_labels.get(phrase.validation_status, phrase.validation_status.value) }}</span>
+              <span class="badge">{{ phrase.category }}</span>
+            </div>
+            <h3>{{ phrase.phrase_tupi }}</h3>
+            <p>{{ phrase.translation_pt }}</p>
+            <p class="muted"><small><strong>Fonte:</strong> {{ phrase.source_reference }}</small></p>
+            {% if next_states %}
+              <form method="post" action="/phrases/manage/{{ phrase.id }}/status" class="stack-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="form-field">
+                  <label for="p-status-{{ phrase.id }}">Mover para estado</label>
+                  <select id="p-status-{{ phrase.id }}" name="target_status">
+                    {% for st in next_states %}
+                      <option value="{{ st.value }}">{{ status_labels.get(st, st.value) }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="p-note-{{ phrase.id }}">Nota editorial (opcional)</label>
+                  <input id="p-note-{{ phrase.id }}" name="note" type="text" maxlength="1000">
+                </div>
+                <button type="submit" class="btn btn-secondary btn-sm">Aplicar transição</button>
+              </form>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

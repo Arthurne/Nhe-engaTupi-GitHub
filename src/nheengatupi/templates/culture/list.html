@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}História e Cultura Indígena — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-cultura">
+    <div class="section-header">
+      <div>
+        <h1 id="titulo-cultura">História e Cultura Indígena</h1>
+        <p class="muted">
+          Conteúdos contextualizados com identificação de fontes, reconhecimento da diversidade dos povos indígenas e indicação transparente de incertezas (US03, UE03, UE12, UE21).
+        </p>
+      </div>
+      {% if current_user and current_user.role.value in ["curator", "admin"] %}
+        <a class="btn btn-secondary btn-sm" href="/culture/manage/new">Cadastrar rascunho cultural</a>
+      {% endif %}
+    </div>
+
+    {% if draft_created %}
+      <div class="alert alert-success" role="status">
+        Conteúdo cadastrado em estado <strong>Rascunho</strong>. Ele permanecerá oculto para estudantes até validação editorial.
+      </div>
+    {% endif %}
+
+    {% if not articles %}
+      <div class="empty-state" role="status">
+        <h2>Nenhum conteúdo cultural publicado no momento</h2>
+        <p>
+          Artigos históricos e culturais só são exibidos publicamente após revisão e identificação adequada das fontes.
+        </p>
+      </div>
+    {% else %}
+      <div class="card-grid">
+        {% for article in articles %}
+          <article class="card">
+            <div>
+              <div class="report-meta">
+                <span class="badge badge-active">{{ status_labels.get(article.validation_status, article.validation_status.value) }}</span>
+                {% if article.cultural_region_or_people %}
+                  <span class="badge">{{ article.cultural_region_or_people }}</span>
+                {% endif %}
+                {% if article.is_demo_data %}
+                  <span class="badge badge-demo">Dado demonstrativo</span>
+                {% endif %}
+              </div>
+              <h2>{{ article.title }}</h2>
+              <p>{{ article.summary }}</p>
+              <p class="muted"><small><strong>Fonte:</strong> {{ article.source_reference }}</small></p>
+            </div>
+            <a class="btn btn-primary" href="/culture/{{ article.slug }}">Ler conteúdo</a>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

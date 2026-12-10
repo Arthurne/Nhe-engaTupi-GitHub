@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Privacidade e Conta — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-privacidade">
+    <h1 id="titulo-privacidade">Privacidade, Dados Pessoais e Autonomia</h1>
+    <p class="muted">
+      Coletamos apenas o mínimo necessário para manter seu histórico individual. Seus estudos são privados por padrão (UE01, UE15, UE24).
+    </p>
+
+    {% if welcome %}
+    <div class="alert alert-success" role="status">
+      Conta criada com sucesso. Suas configurações padrão já mantêm seu progresso totalmente privado.
+    </div>
+    {% endif %}
+
+    <div id="privacy-feedback">
+      {% if saved %}
+        {% include "auth/_privacy_saved_banner.html" %}
+      {% endif %}
+    </div>
+
+    {% if error %}
+    <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/account/privacy" hx-post="/account/privacy" hx-target="#privacy-feedback" hx-swap="innerHTML" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-field">
+        <label for="display_name">Nome de exibição (opcional)</label>
+        <input id="display_name" name="display_name" type="text" maxlength="100" value="{{ current_user.display_name or '' }}">
+      </div>
+
+      <div class="form-check">
+        <input id="allow_progress_sharing" name="allow_progress_sharing" type="checkbox" value="true"
+          {% if current_user.privacy_preferences and current_user.privacy_preferences.allow_progress_sharing %}checked{% endif %}>
+        <label for="allow_progress_sharing">
+          Autorizo o compartilhamento opcional de resumo do meu progresso caso recursos futuros utilizem essa opção (desativado por padrão).
+        </label>
+      </div>
+
+      <div class="form-check">
+        <input id="notifications_enabled" name="notifications_enabled" type="checkbox" value="true"
+          {% if current_user.privacy_preferences and current_user.privacy_preferences.notifications_enabled %}checked{% endif %}>
+        <label for="notifications_enabled">
+          Desejo receber lembretes gentis de estudo (desativado por padrão; nunca enviaremos mensagens punitivas).
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar preferências</button>
+    </form>
+
+    <hr class="divider">
+
+    <section aria-labelledby="titulo-exclusao">
+      <h2 id="titulo-exclusao">Solicitar exclusão dos dados pessoais</h2>
+      <p class="muted">
+        Ao confirmar com sua senha, seu e-mail e nome serão anonimizados permanentemente e todas as suas sessões serão encerradas.
+      </p>
+      <form method="post" action="/account/delete" class="stack-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-field">
+          <label for="confirmation_password">Confirme sua senha atual para excluir a conta</label>
+          <input id="confirmation_password" name="confirmation_password" type="password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-danger">Excluir meus dados e encerrar conta</button>
+      </form>
+    </section>
+  </section>
+{% endblock %}

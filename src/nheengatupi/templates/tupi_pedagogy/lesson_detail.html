@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Lição {{ lesson.number }}: {{ lesson.title }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <nav class="breadcrumb" aria-label="Caminho de navegação">
+    <a href="/licoes">10 Lições de Tupi Antigo</a>
+    <span aria-hidden="true">/</span>
+    <span>Lição {{ lesson.number }}</span>
+  </nav>
+
+  <article class="panel" aria-labelledby="titulo-licao-detalhe">
+    <div class="report-meta">
+      <span class="badge badge-active">Lição {{ lesson.number }} de 10</span>
+      {% if lesson.is_place_names_lesson %}
+        <span class="badge">Nomes de lugares da Paraíba</span>
+      {% endif %}
+    </div>
+
+    <h1 id="titulo-licao-detalhe">Lição {{ lesson.number }} — {{ lesson.title }}</h1>
+
+    {% include "tupi_pedagogy/_lesson_body.html" %}
+
+    <aside class="provenance-box" aria-label="Identificação da fonte">
+      <p><strong>Fonte:</strong> {{ source_note.title }}. {{ source_note.disclaimer }}</p>
+    </aside>
+
+    <nav class="step-navigation" aria-label="Navegação entre lições">
+      <div>
+        {% if prev_num %}
+          <a class="btn btn-secondary" href="/licoes/{{ prev_num }}">Lição anterior ({{ prev_num }})</a>
+        {% else %}
+          <a class="btn btn-secondary" href="/licoes">Todas as lições</a>
+        {% endif %}
+      </div>
+      <div>
+        {% if next_num %}
+          <a class="btn btn-primary" href="/licoes/{{ next_num }}">Próxima lição ({{ next_num }})</a>
+        {% else %}
+          <a class="btn btn-primary" href="/quizzes-tupi">Praticar com os 20 Quizzes</a>
+        {% endif %}
+      </div>
+    </nav>
+  </article>
+{% endblock %}

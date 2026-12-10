@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="htmx-config" content='{"includeIndicatorStyles":false}'>
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/css/main.css">
+  <script src="/static/js/htmx.min.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  {% if demo_mode_banner %}
+  <div class="demo-banner" role="region" aria-label="Aviso sobre conteúdo demonstrativo">
+    <strong>Ambiente de desenvolvimento:</strong> Conteúdos linguísticos e culturais exibidos só devem ser considerados autênticos quando marcados como <em>Validado</em> com fonte identificada.
+  </div>
+  {% endif %}
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">{{ app_name }}</span>
+        <span class="brand-tag">Língua Tupi e Contexto Cultural</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="/">Início</a></li>
+          <li><a href="/lessons">Lições</a></li>
+          <li><a href="/licoes">Lições Tupi</a></li>
+          <li><a href="/quizzes">Quizzes</a></li>
+          <li><a href="/quizzes-tupi">Quizzes Tupi</a></li>
+          <li><a href="/dictionary">Dicionário</a></li>
+          <li><a href="/dicionario">Dicionário Tupi</a></li>
+          <li><a href="/phrases">Frases</a></li>
+          <li><a href="/culture">Cultura</a></li>
+          <li><a href="/premium">Planos</a></li>
+          <li><a href="/curation/report">Sinalizar erro</a></li>
+          {% if current_user %}
+            <li><a href="/progress">Progresso</a></li>
+            <li><a href="/goals">Metas</a></li>
+            <li><a href="/offline">Offline</a></li>
+            <li><a href="/review">Revisão</a></li>
+            {% if current_user.role.value in ["curator", "admin"] %}
+              <li><a href="/curation/reports">Curadoria</a></li>
+            {% endif %}
+            <li><a href="/account/profile">Perfil</a></li>
+            <li><a href="/account/privacy">Privacidade</a></li>
+            <li>
+              <form method="post" action="/auth/logout" class="inline-form" data-clear-offline-on-submit="true">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="btn btn-secondary btn-sm">Sair</button>
+              </form>
+            </li>
+          {% else %}
+            <li><a href="/auth/login">Entrar</a></li>
+            <li><a href="/auth/register" class="btn btn-primary btn-sm">Criar conta opcional</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="container main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>{{ app_name }}</strong> — Aprendizagem introdutória da língua Tupi com respeito cultural, fontes explícitas e privacidade por padrão.</p>
+    </div>
+  </footer>
+</body>
+</html>

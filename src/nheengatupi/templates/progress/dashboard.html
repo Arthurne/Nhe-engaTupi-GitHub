@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Meu Progresso — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-progresso">
+    <div class="section-header">
+      <div>
+        <h1 id="titulo-progresso">Meu Progresso Individual (US05)</h1>
+        <p class="muted">
+          Status de privacidade:
+          {% if dashboard.is_sharing_enabled %}
+            <strong>Compartilhamento opcional autorizado</strong>
+          {% else %}
+            <strong>Privado por padrão (UE01)</strong>
+          {% endif %}
+          · <a href="/account/privacy">Gerenciar privacidade</a>
+        </p>
+      </div>
+      <a class="btn btn-secondary btn-sm" href="/review">Ir para Revisão</a>
+    </div>
+
+    <div class="alert alert-info" role="note">
+      <strong>Nota importante sobre evolução (UE14):</strong> Os indicadores abaixo representam apenas atividades concluídas e prática dentro do aplicativo; concluir lições ou quizzes <strong>não comprova fluência</strong> na língua Tupi.
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <h2>Lições concluídas</h2>
+        <p class="metric-value">{{ dashboard.completed_lessons | length }} / {{ dashboard.total_published_lessons }}</p>
+        <p class="muted">Evolução no catálogo publicado: {{ dashboard.completion_percent }}%</p>
+      </article>
+      <article class="card">
+        <h2>Lições em andamento</h2>
+        <p class="metric-value">{{ dashboard.in_progress_lessons | length }}</p>
+        <p class="muted">Disponíveis para retomada exatamente de onde parou.</p>
+      </article>
+      <article class="card">
+        <h2>Quizzes realizados</h2>
+        <p class="metric-value">{{ dashboard.completed_quizzes | length }}</p>
+        <p class="muted">
+          {% if dashboard.average_quiz_percent is not none %}
+            Média individual de acertos: {{ dashboard.average_quiz_percent }}%
+          {% else %}
+            Nenhum quiz concluído ainda
+          {% endif %}
+        </p>
+      </article>
+      <article class="card">
+        <h2>Revisões registradas</h2>
+        <p class="metric-value">{{ dashboard.total_reviews }}</p>
+        <p class="muted">Retomadas de palavras e lições anteriores.</p>
+      </article>
+    </div>
+
+    {% if not dashboard.completed_lessons and not dashboard.in_progress_lessons and not dashboard.completed_quizzes and not dashboard.activity_events %}
+      <div class="empty-state section" role="status">
+        <h2>Você ainda não possui registros de aprendizagem</h2>
+        <p>Comece estudando uma lição básica para acompanhar sua evolução individual aqui.</p>
+        <p><a class="btn btn-primary" href="/lessons">Explorar lições</a></p>
+      </div>
+    {% else %}
+      <div class="section">
+        <h2>Lições em andamento e concluídas</h2>
+        <div class="card-grid">
+          {% for item in dashboard.in_progress_lessons %}
+            <article class="card">
+              <span class="badge">Em andamento · etapa {{ item.last_step_order }}</span>
+              <h3>{{ item.lesson.title }}</h3>
+              <a class="btn btn-primary btn-sm" href="/lessons/{{ item.lesson.slug }}">Retomar etapa {{ item.last_step_order }}</a>
+            </article>
+          {% endfor %}
+          {% for item in dashboard.completed_lessons %}
+            <article class="card">
+              <span class="badge badge-active">Concluída</span>
+              <h3>{{ item.lesson.title }}</h3>
+              <a class="btn btn-secondary btn-sm" href="/lessons/{{ item.lesson.slug }}">Reabrir lição</a>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if dashboard.completed_quizzes %}
+        <div class="section">
+          <h2>Quizzes realizados</h2>
+          <div class="report-list">
+            {% for attempt in dashboard.completed_quizzes %}
+              <article class="card">
+                <div class="report-meta">
+                  <span class="badge badge-active">Tentativa #{{ attempt.attempt_number }}</span>
+                  <span class="badge">{{ attempt.correct_answers }}/{{ attempt.total_questions }} ({{ attempt.score_percent }}%)</span>
+                </div>
+                <h3>{{ attempt.lesson.title if attempt.lesson else "Lição" }}</h3>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      {% if dashboard.activity_events %}
+        <div class="section">
+          <h2>Histórico recente de atividades</h2>
+          <ul class="activity-list">
+            {% for ev in dashboard.activity_events %}
+              <li>
+                <strong>{{ ev.occurred_at.strftime("%d/%m/%Y %H:%M UTC") }}:</strong> {{ ev.description }}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endif %}
+  </section>
+{% endblock %}

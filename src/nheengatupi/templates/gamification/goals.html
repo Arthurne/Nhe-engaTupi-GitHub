@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Pontos e Metas — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="section" aria-labelledby="titulo-metas">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">US08 · Incentivo Não Punitivo</p>
+        <h1 id="titulo-metas">Pontos e Metas de Estudo</h1>
+        <p class="lead">
+          Acompanhe seu ritmo diário sem penalidades, rankings comparativos ou perda de pontuação acumulada (UE08, UE18, UE23).
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="/progress">Voltar ao progresso</a>
+    </div>
+
+    {% if saved %}
+      <div class="alert alert-success" role="status">
+        Suas metas diárias foram atualizadas com sucesso.
+      </div>
+    {% endif %}
+
+    {% if error %}
+      <div class="alert alert-error" role="alert">
+        {{ error }}
+      </div>
+    {% endif %}
+
+    <div class="alert alert-info" role="status">
+      {{ dashboard.feedback_message }}
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <h2>Total acumulado</h2>
+        <p class="metric-value">{{ dashboard.profile.total_points }} ponto(s)</p>
+        <p>Pontuação mantida permanentemente no seu histórico individual, sem reduções automáticas.</p>
+      </article>
+      <article class="card">
+        <h2>Pontos somados hoje</h2>
+        <p class="metric-value">{{ dashboard.points_today }} / {{ dashboard.profile.daily_points_goal }}</p>
+        <p>Progresso diário atual: <strong>{{ dashboard.goal_percent }}%</strong> da meta escolhida por você.</p>
+      </article>
+      <article class="card">
+        <h2>Meta diária de lições</h2>
+        <p class="metric-value">{{ dashboard.lessons_today }} / {{ dashboard.profile.daily_lesson_goal }} lição(ões)/dia</p>
+        <p>Progresso em lições hoje: <strong>{{ dashboard.lessons_goal_percent }}%</strong> — ajuste livremente conforme sua rotina.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titulo-ajustar-metas">
+    <h2 id="titulo-ajustar-metas">Ajustar metas individuais</h2>
+    <form method="post" action="/goals" class="card form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-group">
+        <label for="daily_lesson_goal">Meta diária de lições (1 a 10)</label>
+        <input
+          id="daily_lesson_goal"
+          name="daily_lesson_goal"
+          type="number"
+          min="1"
+          max="10"
+          value="{{ dashboard.profile.daily_lesson_goal }}"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="daily_points_goal">Meta diária de pontos (10 a 200)</label>
+        <input
+          id="daily_points_goal"
+          name="daily_points_goal"
+          type="number"
+          min="10"
+          max="200"
+          value="{{ dashboard.profile.daily_points_goal }}"
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar metas</button>
+    </form>
+  </section>
+
+  <section class="section" aria-labelledby="titulo-regras-pontos">
+    <h2 id="titulo-regras-pontos">Regras transparentes de pontuação (UE23)</h2>
+    <p>Todas as pontuações seguem critérios objetivos e públicos, sem penalidades por erros em quizzes:</p>
+    <ul class="activity-list">
+      {% for rule_code, rule_points, rule_desc in dashboard.rules %}
+        <li>
+          <strong>+{{ rule_points }} ponto(s)</strong> — {{ rule_desc }}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="titulo-extrato-pontos">
+    <h2 id="titulo-extrato-pontos">Histórico recente de pontos</h2>
+    {% if dashboard.transactions %}
+      <ul class="activity-list">
+        {% for tx in dashboard.transactions %}
+          <li>
+            <strong>+{{ tx.points }} ponto(s)</strong> — {{ tx.reason }}
+            <span class="muted">({{ tx.awarded_at.strftime("%d/%m/%Y %H:%M") }} UTC)</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="card">Ainda não há pontos registrados. Conclua uma lição, faça um quiz ou revise conteúdos para iniciar.</p>
+    {% endif %}
+  </section>
+{% endblock %}

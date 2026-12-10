@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Triagem de Sinalizações — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-triagem">
+    <h1 id="titulo-triagem">Fila de Curadoria e Sinalizações (UE03 / UE13)</h1>
+    <p class="muted">
+      Gerencie ocorrências enviadas por estudantes e visitantes. Nenhum dado pessoal do autor da sinalização é exposto nesta fila.
+    </p>
+
+    {% if updated %}
+    <div class="alert alert-success" role="status">Status da sinalização atualizado com sucesso.</div>
+    {% endif %}
+
+    {% if error %}
+    <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <nav class="filter-bar" aria-label="Filtrar sinalizações por status">
+      <a class="btn btn-sm {% if status_filter is none %}btn-primary{% else %}btn-secondary{% endif %}" href="/curation/reports">Todas</a>
+      {% for st, label in status_labels.items() %}
+        <a
+          class="btn btn-sm {% if status_filter == st %}btn-primary{% else %}btn-secondary{% endif %}"
+          href="/curation/reports?status={{ st.value }}"
+        >
+          {{ label }}
+        </a>
+      {% endfor %}
+    </nav>
+
+    {% if not reports %}
+      <div class="empty-state">
+        <p>Não há sinalizações registradas para o filtro selecionado no momento.</p>
+      </div>
+    {% else %}
+      <div class="report-list">
+        {% for report in reports %}
+        <article class="card">
+          <div class="report-meta">
+            <span class="badge">{{ target_type_labels.get(report.target_type, report.target_type.value) }}</span>
+            <span class="badge">{{ status_labels.get(report.status, report.status.value) }}</span>
+          </div>
+          <h3>{{ report.target_reference }}</h3>
+          <p>{{ report.description }}</p>
+          {% if report.resolution_note %}
+            <p class="muted"><strong>Nota de resolução:</strong> {{ report.resolution_note }}</p>
+          {% endif %}
+
+          <form method="post" action="/curation/reports/{{ report.id }}/status" class="stack-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <div class="form-field">
+              <label for="status-{{ report.id }}">Atualizar status</label>
+              <select id="status-{{ report.id }}" name="new_status">
+                {% for st, label in status_labels.items() %}
+                  <option value="{{ st.value }}" {% if report.status == st %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="note-{{ report.id }}">Nota de resolução (obrigatória ao resolver ou arquivar)</label>
+              <input id="note-{{ report.id }}" name="resolution_note" type="text" maxlength="1500" value="{{ report.resolution_note or '' }}">
+            </div>
+            <button type="submit" class="btn btn-secondary btn-sm">Salvar decisão</button>
+          </form>
+        </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

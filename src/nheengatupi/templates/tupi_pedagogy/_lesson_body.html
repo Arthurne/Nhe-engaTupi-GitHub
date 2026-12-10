@@ -1,0 +1,62 @@
+{% if lesson.notes %}
+  <ul class="activity-list">
+    {% for note in lesson.notes %}
+      <li>
+        <strong>{{ note.label }}:</strong> {{ note.text }}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+{% if lesson.intro_text %}
+  <p class="muted">{{ lesson.intro_text }}</p>
+{% endif %}
+
+{% if lesson.pairs %}
+  <div class="tupi-table-wrap">
+    <table class="tupi-table">
+      <thead>
+        <tr>
+          <th scope="col">Tupi</th>
+          <th scope="col">Significado em Português</th>
+          <th scope="col">Categoria</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pair in lesson.pairs %}
+          <tr>
+            <td><span class="tupi-inline">{{ pair.term_tupi }}</span></td>
+            <td>{{ pair.meaning_pt }}</td>
+            <td><span class="badge">{{ pair.category }}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+
+{% if lesson.is_place_names_lesson and lesson.places %}
+  <p><span class="badge">Topônimos paraibanos · Parte 2 (não misturados ao vocabulário comum)</span></p>
+  <div class="tupi-table-wrap">
+    <table class="tupi-table">
+      <thead>
+        <tr>
+          <th scope="col">Município</th>
+          <th scope="col">Elementos em tupi</th>
+          <th scope="col">Significado e Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for place in lesson.places %}
+          <tr>
+            <td><strong>{{ place.municipality }}</strong></td>
+            <td><span class="tupi-inline">{{ place.tupi_elements }}</span></td>
+            <td>
+              {{ place.meaning_pt }}{% if place.observation %} — <span class="muted">Obs.: {{ place.observation }}</span>{% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}

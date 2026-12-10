@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastrar Verbete — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel panel-narrow" aria-labelledby="titulo-novo-verbete">
+    <h1 id="titulo-novo-verbete">Cadastrar Verbete no Dicionário (Rascunho)</h1>
+    <p class="muted">O verbete nasce em estado <strong>Rascunho</strong> e só fica visível após validação.</p>
+
+    {% if error %}
+      <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/dictionary/manage/words/new" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-field">
+        <label for="term_tupi">Palavra / termo (mantendo acentuação original)</label>
+        <input id="term_tupi" name="term_tupi" type="text" required maxlength="200">
+      </div>
+
+      <div class="form-field">
+        <label for="meaning_pt">Significado em Português</label>
+        <input id="meaning_pt" name="meaning_pt" type="text" required maxlength="400">
+      </div>
+
+      <div class="form-field">
+        <label for="grammatical_class">Classe gramatical (opcional)</label>
+        <input id="grammatical_class" name="grammatical_class" type="text" maxlength="80">
+      </div>
+
+      <div class="form-field">
+        <label for="example_usage">Exemplo de uso (opcional)</label>
+        <textarea id="example_usage" name="example_usage" rows="2"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="source_reference">Fonte linguística / bibliográfica</label>
+        <input id="source_reference" name="source_reference" type="text" required minlength="3" maxlength="500">
+      </div>
+
+      <div class="form-field">
+        <label for="usage_context">Contexto de uso</label>
+        <input id="usage_context" name="usage_context" type="text" required minlength="3" maxlength="1000">
+      </div>
+
+      <div class="form-field">
+        <label for="linguistic_variant">Variante linguística (opcional)</label>
+        <input id="linguistic_variant" name="linguistic_variant" type="text" maxlength="120">
+      </div>
+
+      <div class="form-field">
+        <label for="uncertainty_note">Divergências ou observações (opcional)</label>
+        <textarea id="uncertainty_note" name="uncertainty_note" rows="2"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar verbete em rascunho</button>
+    </form>
+  </section>
+{% endblock %}

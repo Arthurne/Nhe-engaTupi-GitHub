@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastrar Rascunho Cultural — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel panel-narrow" aria-labelledby="titulo-novo-cultura">
+    <h1 id="titulo-novo-cultura">Cadastrar Conteúdo Cultural (Rascunho)</h1>
+    <p class="muted">
+      Todo conteúdo cadastrado nesta tela inicia em estado <strong>Rascunho</strong> e exige revisão editorial antes de ficar visível a estudantes.
+    </p>
+
+    {% if error %}
+      <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/culture/manage/new" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-field">
+        <label for="slug">Slug (identificador URL)</label>
+        <input id="slug" name="slug" type="text" required minlength="3" maxlength="120" pattern="[a-z0-9-]+">
+      </div>
+
+      <div class="form-field">
+        <label for="title">Título</label>
+        <input id="title" name="title" type="text" required minlength="3" maxlength="200">
+      </div>
+
+      <div class="form-field">
+        <label for="cultural_region_or_people">Povo / Região / Contexto específico (opcional)</label>
+        <input id="cultural_region_or_people" name="cultural_region_or_people" type="text" maxlength="200">
+      </div>
+
+      <div class="form-field">
+        <label for="summary">Resumo introdutório</label>
+        <textarea id="summary" name="summary" rows="2" required minlength="10"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="body_text">Texto completo</label>
+        <textarea id="body_text" name="body_text" rows="5" required minlength="20"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="source_reference">Fonte bibliográfica / documental</label>
+        <input id="source_reference" name="source_reference" type="text" required minlength="3" maxlength="500">
+      </div>
+
+      <div class="form-field">
+        <label for="usage_context">Contexto de uso e escopo</label>
+        <input id="usage_context" name="usage_context" type="text" required minlength="3" maxlength="1000">
+      </div>
+
+      <div class="form-field">
+        <label for="uncertainty_note">Divergências ou limitações conhecidas (opcional)</label>
+        <textarea id="uncertainty_note" name="uncertainty_note" rows="2"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="references_list">Referências complementares (opcional)</label>
+        <textarea id="references_list" name="references_list" rows="2"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar como rascunho</button>
+    </form>
+  </section>
+{% endblock %}

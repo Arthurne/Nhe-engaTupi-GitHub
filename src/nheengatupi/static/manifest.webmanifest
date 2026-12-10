@@ -1,0 +1,11 @@
+{
+  "name": "Nhe'engaTupi",
+  "short_name": "Nhe'engaTupi",
+  "description": "Plataforma educacional com estudo offline para línguas indígenas brasileiras (conteúdo validado).",
+  "start_url": "/offline",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f3eb",
+  "theme_color": "#1f4d3a",
+  "lang": "pt-BR"
+}

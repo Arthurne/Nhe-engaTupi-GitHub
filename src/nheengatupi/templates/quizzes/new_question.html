@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastrar Questão de Quiz — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel panel-narrow" aria-labelledby="titulo-nova-questao">
+    <h1 id="titulo-nova-questao">Cadastrar Questão de Quiz (Rascunho)</h1>
+    <p class="muted">A questão nasce em estado <strong>Rascunho</strong> e exige revisão antes de ser exibida.</p>
+
+    {% if error %}
+      <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/lessons/{{ lesson_slug }}/quiz/manage/new" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-field">
+        <label for="prompt">Enunciado da questão</label>
+        <textarea id="prompt" name="prompt" rows="3" required minlength="5"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="correct_option">Alternativa correta</label>
+        <input id="correct_option" name="correct_option" type="text" required maxlength="300">
+      </div>
+
+      <div class="form-field">
+        <label for="distractor_1">Alternativa incorreta 1</label>
+        <input id="distractor_1" name="distractor_1" type="text" required maxlength="300">
+      </div>
+
+      <div class="form-field">
+        <label for="distractor_2">Alternativa incorreta 2 (opcional)</label>
+        <input id="distractor_2" name="distractor_2" type="text" maxlength="300">
+      </div>
+
+      <div class="form-field">
+        <label for="explanation_text">Explicação educativa (exibida após responder — UE20)</label>
+        <textarea id="explanation_text" name="explanation_text" rows="3" required minlength="5"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="source_reference">Fonte linguística / bibliográfica</label>
+        <input id="source_reference" name="source_reference" type="text" required minlength="3" maxlength="500">
+      </div>
+
+      <div class="form-field">
+        <label for="usage_context">Contexto pedagógico</label>
+        <input id="usage_context" name="usage_context" type="text" required minlength="3" maxlength="1000">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar questão em rascunho</button>
+    </form>
+  </section>
+{% endblock %}

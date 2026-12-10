@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Revisão Privada — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-revisao">
+    <h1 id="titulo-revisao">Revisão de Palavras e Lições Anteriores (US06)</h1>
+    <p class="muted">
+      Seu espaço de revisão é privado por padrão (UE10). Reabra lições concluídas ou revise palavras estudadas para fortalecer seu aprendizado.
+    </p>
+
+    {% if marked %}
+      <div class="alert alert-success" role="status">Revisão registrada com sucesso em seu histórico privado.</div>
+    {% endif %}
+
+    {% if not review_area.lesson_items and not review_area.word_items %}
+      <div class="empty-state" role="status">
+        <h2>Ainda não há conteúdos para revisar</h2>
+        <p>Quando você iniciar ou concluir lições, elas e suas palavras aparecerão aqui para revisão.</p>
+        <p><a class="btn btn-primary" href="/lessons">Começar a estudar</a></p>
+      </div>
+    {% else %}
+      <section class="section" aria-labelledby="titulo-licoes-revisao">
+        <h2 id="titulo-licoes-revisao">Lições estudadas</h2>
+        <div class="card-grid">
+          {% for item in review_area.lesson_items %}
+            <article class="card">
+              <div>
+                <div class="report-meta">
+                  {% if item.progress.status.value == "completed" %}
+                    <span class="badge badge-active">Concluída</span>
+                  {% else %}
+                    <span class="badge">Em andamento · etapa {{ item.progress.last_step_order }}</span>
+                  {% endif %}
+                  <span id="lesson-review-badge-{{ item.progress.lesson_id }}">
+                    {% if item.review %}
+                      <span class="badge badge-active">Revisada ({{ item.review.review_count }}x)</span>
+                    {% endif %}
+                  </span>
+                </div>
+                <h3>{{ item.progress.lesson.title }}</h3>
+                <p>{{ item.progress.lesson.summary }}</p>
+              </div>
+              <div class="hero-actions">
+                <a class="btn btn-primary btn-sm" href="/lessons/{{ item.progress.lesson.slug }}">
+                  {% if item.progress.status.value == "in_progress" %}Retomar estudo{% else %}Reabrir lição{% endif %}
+                </a>
+                <form
+                  method="post"
+                  action="/review/lessons/{{ item.progress.lesson.slug }}/mark"
+                  hx-post="/review/lessons/{{ item.progress.lesson.slug }}/mark"
+                  hx-target="#lesson-review-badge-{{ item.progress.lesson_id }}"
+                  hx-swap="innerHTML"
+                >
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                  <button type="submit" class="btn btn-secondary btn-sm">Marcar como revisada</button>
+                </form>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      {% if review_area.word_items %}
+        <section class="section" aria-labelledby="titulo-palavras-revisao">
+          <h2 id="titulo-palavras-revisao">Palavras estudadas</h2>
+          <div class="card-grid">
+            {% for item in review_area.word_items %}
+              <article class="card">
+                <div>
+                  <div class="report-meta">
+                    <span id="word-review-badge-{{ item.word.id }}">
+                      {% if item.review %}
+                        <span class="badge badge-active">Revisada ({{ item.review.review_count }}x)</span>
+                      {% endif %}
+                    </span>
+                  </div>
+                  <h3>{{ item.word.word_tupi }}</h3>
+                  <p><strong>{{ item.word.translation_pt }}</strong></p>
+                  {% set audio_info = item.audio_info %}
+                  {% include "audio/_player.html" %}
+                  <p class="muted"><small><strong>Fonte:</strong> {{ item.word.source_reference }}</small></p>
+                </div>
+                <form
+                  method="post"
+                  action="/review/words/{{ item.word.id }}/mark"
+                  hx-post="/review/words/{{ item.word.id }}/mark"
+                  hx-target="#word-review-badge-{{ item.word.id }}"
+                  hx-swap="innerHTML"
+                >
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                  <button type="submit" class="btn btn-secondary btn-sm">Marcar palavra revisada</button>
+                </form>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    {% endif %}
+  </section>
+{% endblock %}

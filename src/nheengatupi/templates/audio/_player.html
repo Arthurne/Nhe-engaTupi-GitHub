@@ -1,0 +1,29 @@
+<div class="audio-box">
+  <p class="audio-written">
+    <strong>Grafia escrita:</strong> <span class="tupi-inline">{{ audio_info.transcript_tupi }}</span>
+  </p>
+
+  {% if audio_info.available and audio_info.audio_id %}
+    {% if audio_info.is_demo_data %}
+      <p><span class="badge badge-demo">Áudio demonstrativo (não representa pronúncia autêntica)</span></p>
+    {% endif %}
+    <audio
+      controls
+      preload="none"
+      class="audio-player"
+      data-audio-player
+      aria-label="Reproduzir pronúncia de {{ audio_info.transcript_tupi }}"
+    >
+      <source src="/audio/{{ audio_info.audio_id }}/stream" type="{{ audio_info.mime_type }}">
+      Seu navegador não suporta reprodução de áudio HTML5. Utilize a grafia escrita acima.
+    </audio>
+    <p class="audio-error-msg alert alert-error" role="alert" hidden></p>
+    {% if audio_info.speaker_or_source %}
+      <p class="muted"><small><strong>Locução / Fonte:</strong> {{ audio_info.speaker_or_source }}</small></p>
+    {% endif %}
+  {% else %}
+    <p class="muted" role="status">
+      <small>{{ audio_info.unavailable_reason }}</small>
+    </p>
+  {% endif %}
+</div>

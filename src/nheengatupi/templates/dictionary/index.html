@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Dicionário Tupi–Português — {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="titulo-dicionario">
+    <div class="section-header">
+      <div>
+        <h1 id="titulo-dicionario">Dicionário Tupi–Português (US09)</h1>
+        <p class="muted">
+          Consulte termos e significados com contexto, variante linguística e fonte. A busca ignora diferenças de acento sem alterar a grafia original.
+        </p>
+      </div>
+      {% if current_user and current_user.role.value in ["curator", "admin"] %}
+        <a class="btn btn-secondary btn-sm" href="/dictionary/manage">Administrar verbetes e frases</a>
+      {% endif %}
+    </div>
+
+    <div class="alert alert-info" role="note">
+      <strong>Vocabulário Tupi–Português (Potiguara da Paraíba):</strong>
+      consulte os 79 verbetes e nomes de lugares da Paraíba na seção
+      <a href="/dicionario">Dicionário Tupi — Vocabulário do povo Potiguara da Paraíba</a>.
+    </div>
+
+    <form
+      method="get"
+      action="/dictionary"
+      hx-get="/dictionary"
+      hx-target="#dictionary-results"
+      hx-swap="innerHTML"
+      hx-push-url="true"
+      hx-indicator="#dict-loading"
+      class="search-form"
+      role="search"
+      aria-label="Pesquisar no dicionário"
+    >
+      <div class="search-row">
+        <label for="dict-query" class="sr-only">Pesquisar termo em Tupi ou Português</label>
+        <input
+          id="dict-query"
+          name="q"
+          type="search"
+          maxlength="120"
+          value="{{ result.query }}"
+          placeholder="Digite uma palavra em Tupi ou significado em Português..."
+        >
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </div>
+      <span id="dict-loading" class="htmx-indicator muted" role="status">Buscando no dicionário...</span>
+    </form>
+
+    {% if result.recent_searches %}
+      <div class="recent-searches" aria-label="Pesquisas recentes">
+        <span class="muted"><small>Pesquisas recentes:</small></span>
+        {% for term in result.recent_searches %}
+          <a class="badge" href="/dictionary?q={{ term | urlencode }}">{{ term }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div id="dictionary-results" class="section">
+      {% include "dictionary/_results.html" %}
+    </div>
+  </section>
+{% endblock %}
